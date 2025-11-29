@@ -160,8 +160,6 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
             Dictionary<string, GameObject> VariableNameToGO = new Dictionary<string, GameObject>(); // A dictionary of NPC listed by their name in this event and the corresponding assigned GO
             List<string> NotPickedGenericNPCBlackboardNames = new List<string>(); // A list of the blackboard variable of the generic NPC GOs
 
-            behavingNPC.GetComponent<BehaviorGraphAgent>().Graph = newBehavior.Graph;
-            behavingNPC.GetComponent<BehaviorGraphAgent>().Init();
             foreach (var variable in newBehavior.BlackboardReference.Blackboard.Variables)
             {
                 // GO variable found, variable /NPCname/-Name to be used
@@ -170,7 +168,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     // /NPCname/-Name string variable already found and resolved to assigned GO
                     if (VariableNameToGO.Keys.Contains(variable.Name + "-Name"))
                     {
-                        behavingNPC.GetComponent<BehaviorGraphAgent>().BlackboardReference.SetVariableValue(variable.Name, VariableNameToGO[variable.Name + "-Name"]);
+                        newBehavior.BlackboardReference.SetVariableValue(variable.Name, VariableNameToGO[variable.Name + "-Name"]);
                     }
                     // /NPCname/-Name string variable not yet found, being looked for
                     else
@@ -198,7 +196,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     // corresponding Blackboard GO variable previously already found
                     if (NotPickedGenericNPCBlackboardNames.Contains(variable.Name.Split("-")[0]))
                     {
-                        behavingNPC.GetComponent<BehaviorGraphAgent>().BlackboardReference.SetVariableValue(variable.Name.Split("-")[0], CorrespondingNPC);
+                        newBehavior.BlackboardReference.SetVariableValue(variable.Name.Split("-")[0], CorrespondingNPC);
                     }
 
                     // corresponding Blackboard GO variable not yet found
@@ -208,27 +206,17 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     }
                 }
 
-                if (variable.Name == "Self")
-                {
-                    continue;
-                }
-
-                // Replaces the hidden NPCs in the original (request) version of the event with ones actually used by this event
+                // Replaces the hidden NPCs in the original (request) version of a spawner event with ones actually used by this event
                 if (variable.Type == typeof(GameObject) && Request.npcGOs.Contains(variable.ObjectValue))
                 {
                     string newlySpawnedName = Request.NPCAssignedAs[(GameObject)variable.ObjectValue];
                     GameObject newlySpawned = assignedNPCs[newlySpawnedName];
-                    behavingNPC // TODO: finish this
-                        .GetComponent<BehaviorGraphAgent>()
-                        .BlackboardReference
-                        .SetVariableValue(variable.Name, newlySpawned);
+                    newBehavior.BlackboardReference.SetVariableValue(variable.Name, newlySpawned);
                     continue;
                 }
 
-
-                behavingNPC.GetComponent<BehaviorGraphAgent>().BlackboardReference.SetVariableValue(variable.Name, variable.ObjectValue);
-            }//TODO: test this
-            // EXTENSION: add subGOs with BehaviorTreeAgents and use them to store blackboards or certain blackboard variables and replace blackboards here as well
+                behavingNPC.GetComponent<NPCscript>().EnqueueBehavior(newBehavior, this);
+            }
         }
         return true;
     }

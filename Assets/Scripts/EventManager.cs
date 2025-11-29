@@ -20,19 +20,7 @@ public class EventManager : MonoBehaviour
     [SerializeField]
     private List<BaseEvent> self_requested_events = new List<BaseEvent>(); // all these could be linked lists, I quess. I don't ever really need to index them, but I do often need to delete from them and insert into them at specific spots
     private List<BaseEvent> event_requests = new List<BaseEvent>(); // can be linked list - insert where the priority fits
-    private List<BaseEvent> event_queue = new List<BaseEvent>();
 
-
-    // Queue could probably be moved into requests -
-    // it would be just removed if denyed normally, but instead of pottentially queing it, it can stay here
-    // Or a waiting routine could be created that puts it back into requests once it waits
-
-    public List<GameObject> initialGraphsL;
-    public List<BehaviorGraphAgent> initialGraphsR;
-
-    //public Dictionary<GameObject, BehaviorGraph> initialGraphs { get; private set; }
-    [SerializeField]
-    private List<GameObject> resetBehaviorFor = new List<GameObject>();
 
     public void Start()
     {
@@ -54,7 +42,6 @@ public class EventManager : MonoBehaviour
         CheckSelfRequests();
         checkRequests();
         removeInvalidRunning();
-        giveInitialGraphs();
     }
 
     // check if events should continue running (via end trigger)
@@ -74,12 +61,12 @@ public class EventManager : MonoBehaviour
             if (runningEvent.ShouldEnd())
             {
                 Debug.Log(runningEvent.name + " has been ended");
-                resetBehaviorFor.AddRange(runningEvent.getAssignedNPCs());
                 foreach (GameObject npc in runningEvent.getAssignedNPCs())
                 {
+                    
                     if (handled_NPCsL.Contains(npc))
                     {
-                        handled_NPCsR[handled_NPCsL.IndexOf(npc)] = null; // yes, this is incredibly ugly now; TODO: fix this - create a SerializableDictionary wrapper
+                        handled_NPCsR[handled_NPCsL.IndexOf(npc)] = npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent); ; // yes, this is incredibly ugly now; TODO: fix this - create a SerializableDictionary wrapper
                     }
                 }
                 Destroy(running_events[i]);
@@ -173,36 +160,6 @@ public class EventManager : MonoBehaviour
 
             Debug.Log("Copying the original of " + set_npc.name);
 
-            if (!initialGraphsL.Contains(set_npc))
-            {
-                continue;
-                // initialGraphsL.Add(set_npc);
-                // set_npc.GetComponent<NPCscript>().setManager(this);
-
-            }
-            int npcIndex = initialGraphsL.IndexOf(set_npc); //TODO: dictionary
-            if (initialGraphsR[npcIndex] != null)
-            {
-                continue;
-            }
-            BehaviorGraphAgent agent = set_npc.GetComponent<BehaviorGraphAgent>();
-            GameObject behaviorHolder = new GameObject(set_npc.name);
-            behaviorHolder.transform.SetParent(this.transform, false);
-            behaviorHolder.AddComponent<BehaviorGraphAgent>();
-            behaviorHolder.GetComponent<BehaviorGraphAgent>().enabled = false;
-            behaviorHolder.GetComponent<BehaviorGraphAgent>().Graph = agent.Graph; //TODO: self contained method
-            behaviorHolder.GetComponent<BehaviorGraphAgent>().Init();
-            foreach (var variable in agent.BlackboardReference.Blackboard.Variables)
-            {
-                if (variable.Name == "Self")
-                {
-                    continue;
-                }
-                behaviorHolder.GetComponent<BehaviorGraphAgent>().BlackboardReference.SetVariableValue(variable.Name, variable.ObjectValue);
-            }
-            initialGraphsR[npcIndex] = behaviorHolder.GetComponent<BehaviorGraphAgent>();
-
-            //initialGraphs.Add(set_npc, set_npc.GetComponent<BehaviorGraph>());
         }
         newEvent.GiveBehavior();
 
@@ -251,29 +208,6 @@ public class EventManager : MonoBehaviour
 
     }
 
-    private void giveInitialGraphs()
-    {
-        foreach (GameObject npc in resetBehaviorFor)
-        {
-            if (npc == null)
-            {
-                continue;
-            }
-            //TODO: reset blackboard as well
-            BehaviorGraphAgent ogBehavior = initialGraphsR[initialGraphsL.IndexOf(npc)]; // TODO: Dictionary
-            npc.GetComponent<BehaviorGraphAgent>().Graph = ogBehavior.Graph;
-            npc.GetComponent<BehaviorGraphAgent>().Init();
-            foreach (var variable in ogBehavior.BlackboardReference.Blackboard.Variables)
-            {
-                if (variable.Name == "Self")
-                {
-                    continue;
-                }
-                npc.GetComponent<BehaviorGraphAgent>().BlackboardReference.SetVariableValue(variable.Name, variable.ObjectValue);
-            }
-        }
-        resetBehaviorFor.Clear();
-    }
 
 
     public void Request(BaseEvent request){

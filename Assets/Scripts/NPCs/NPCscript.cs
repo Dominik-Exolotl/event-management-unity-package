@@ -60,7 +60,7 @@ public class NPCscript : MonoBehaviour
 
     }
 
-    public void RemoveBehavior(BaseEvent behaviorEvent)
+    public GameObject RemoveBehavior(BaseEvent behaviorEvent)
     {
         bool wasLast = behaviorQueue.Keys[-1] == behaviorEvent;
         behaviorQueue.Remove(behaviorEvent);
@@ -68,6 +68,7 @@ public class NPCscript : MonoBehaviour
         {
             giveSelfBehavior();
         }
+        return behaviorQueue.Count > 0 ? behaviorQueue.Keys[-1].gameObject : null;
 
     }
 
