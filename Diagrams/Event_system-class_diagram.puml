@@ -1,0 +1,111 @@
+'https://plantuml.com/class-diagram
+
+@startuml Design class diagram
+
+!pragma ratio 0.50
+
+skinparam linetype ortho
+hide circle
+
+'Class definition
+class GameWorld {
+    'Attributes:'
+    'Methods:'
+}
+
+class NPC {
+    'Attributes:'
+    'Methods:'
+}
+
+class Player {
+    'Attributes:'
+    'Methods:'
+}
+
+class Event {
+    'Attributes:'
+    start_predicate: Predicate
+    end_predicate: Predicate
+    denial_predicate: Predicate
+    'Methods:'
+    CreateRunning()
+    GiveBehavior()
+}
+
+class EventManager {
+    'Attributes:'
+    'Methods:'
+    EvaluateRequests()
+    CullRunning()
+    Request(EventRequest)
+}
+
+class RequestedEvents
+class SelfRequestingEvents
+' TODO: figure out a better name
+
+class Behavior {
+    'Attributes:'
+    'Methods:'
+}
+
+class RunningEvent {
+    'Attributes:'
+    'Methods:'
+}
+
+class EventRequest {
+    'Attributes:'
+    'Methods:'
+}
+
+class GenericEvent {
+    'Attributes:'
+    npc_predicate
+    'Methods:'
+    IsNPCValid(NPC)
+}
+
+class SpawnerEvent {
+    'Attributes:'
+    non-existent_npcs
+    'Methods:'
+    SpawnNPCs()
+}
+
+interface Predicate {
+    'Attributes:'
+    'Methods:'
+    Evaluate()
+}
+
+GameWorld "1" *-- "0..*" Player
+GameWorld "1" *-- "0..*" NPC
+GameWorld "1" *-- "0..*" EventManager
+
+Event "1..*" o-- "3" Predicate
+
+RunningEvents *-- RunningEvent
+EventManager "0..*" *-- "1" RunningEvents
+
+RequestedEvents *-- EventRequest
+EventManager "0..*" *-- "1" RequestedEvents
+
+SelfRequestingEvents *-- Event
+EventManager "0..*" *-- "1" SelfRequestingEvents
+
+Event --|> GenericEvent
+Event --|> SpawnerEvent
+
+Event ..> "create" RunningEvent
+
+EventRequest ..> "create" Event
+
+NPC ..> "create" EventRequest
+EventManager ..> "create" EventRequest
+
+NPC o-- Behavior
+Event o-- Behavior
+
+@enduml

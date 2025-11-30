@@ -13,39 +13,28 @@ class GameWorld {
     'Methods:'
 }
 
-class Area {
-    'Attributes:'
-    'Methods:'
-}
-
 class NPC {
     'Attributes:'
+    NPCScript
     'Methods:'
 }
 
-class EventPrefab {
+class BaseEvent {
     'Attributes:'
     denial_predicate
     'Methods:'
 }
 
-class EventInstance {
+class EventCopy {
     'Attributes:'
     denial_predicate variables
     'Methods:'
 }
+note bottom of EventCopy
+A copy of an Event, not a standalone class
+end note
 
 class EventManager {
-    'Attributes:'
-    'Methods:'
-}
-
-class EventChain {
-    'Attributes:'
-    'Methods:'
-}
-
-class Quest {
     'Attributes:'
     'Methods:'
 }
@@ -65,14 +54,8 @@ class EventRequestList {
     'Methods:'
 }
 
-' class Task {
-'     'Attributes:'
-'     'Methods:'
-' }
-
-class Scripted {
+class SelfRequestingEvents {
     'Attributes:'
-    npcs
     'Methods:'
 }
 
@@ -82,61 +65,54 @@ class Emergent {
     'Methods:'
 }
 
-class Behavior {
+class BehaviorGraphAgent {
     'Attributes:'
+    Blackboard
+    BehaviorGraph
     'Methods:'
 }
-note bottom of Behavior
-- Script
-- Behavior tree
-- Maybe a state machine
-end note
 
-enum Trigger {
-    Time
-    Interaction
-    Location
-    Random
+interface PredicateScript{
+    bool Evaluate()
 }
 
-' Relationships:
-'--|>'
-'"1" o-- "0..*"'
-'--*'
+interface NPCPredicate{
+    bool Evaluate(GameObject)
+}
+
 GameWorld "1" *-- "0..*" Player
 GameWorld "1" *-- "0..*" EventManager
-GameWorld "1" *-- "0..*" Area
 GameWorld "1" *-- "0..*" NPC
 
 NPC "0..*" *-- "1" Behavior
-EventPrefab "0..*" o-- "0..*" Behavior
+BaseEvent "0..*" o-- "0..*" Behavior
 
-EventInstance <-- EventPrefab : <<create>>
+EventCopy <-- BaseEvent : <<create>>
 
-EventPrefab o-- StartTrigger
-EventPrefab o-- EndTrigger
+BaseEvent o-- StartTrigger
+BaseEvent o-- EndTrigger
 
 Trigger --|> StartTrigger
 Trigger --|> EndTrigger
 
-EventQueue *-- EventInstance
+EventQueue *-- EventCopy
 EventManager *-- EventQueue
 
-NPC o-- EventInstance
+NPC o-- EventCopy
 
-RunningEventsList *-- EventInstance
+RunningEventsList *-- EventCopy
 EventManager *-- RunningEventsList
 
-EventRequestList *-- EventPrefab
+EventRequestList *-- BaseEvent
 EventManager *-- EventRequestList
 
-EventChain o-- EventPrefab
+EventChain o-- BaseEvent
 EventChain o-- EventChain
 Quest <|-- EventChain
 
-Scripted <|-- EventPrefab
-Emergent <|-- EventPrefab
-' Task --|> EventPrefab
+Scripted <|-- BaseEvent
+Emergent <|-- BaseEvent
+' Task --|> BaseEvent
 
 Area "0..1" o-- "0..1" EventManager
 
