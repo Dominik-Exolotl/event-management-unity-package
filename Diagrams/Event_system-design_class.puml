@@ -1,0 +1,143 @@
+'https://plantuml.com/class-diagram
+
+@startuml Design class diagram
+
+!pragma ratio 0.50
+
+skinparam linetype ortho
+hide circle
+
+'Class definition
+class GameWorld {
+    'Attributes:'
+    'Methods:'
+}
+
+class Area {
+    'Attributes:'
+    'Methods:'
+}
+
+class NPC {
+    'Attributes:'
+    'Methods:'
+}
+
+class EventPrefab {
+    'Attributes:'
+    denial_predicate
+    'Methods:'
+}
+
+class EventInstance {
+    'Attributes:'
+    denial_predicate variables
+    'Methods:'
+}
+
+class EventManager {
+    'Attributes:'
+    'Methods:'
+}
+
+class EventChain {
+    'Attributes:'
+    'Methods:'
+}
+
+class Quest {
+    'Attributes:'
+    'Methods:'
+}
+
+class EventQueue {
+    'Attributes:'
+    'Methods:'
+}
+
+class RunningEventsList {
+    'Attributes:'
+    'Methods:'
+}
+
+class EventRequestList {
+    'Attributes:'
+    'Methods:'
+}
+
+' class Task {
+'     'Attributes:'
+'     'Methods:'
+' }
+
+class Scripted {
+    'Attributes:'
+    npcs
+    'Methods:'
+}
+
+class Emergent {
+    'Attributes:'
+    npc_predicate
+    'Methods:'
+}
+
+class Behavior {
+    'Attributes:'
+    'Methods:'
+}
+note bottom of Behavior
+- Script
+- Behavior tree
+- Maybe a state machine
+end note
+
+enum Trigger {
+    Time
+    Interaction
+    Location
+    Random
+}
+
+' Relationships:
+'--|>'
+'"1" o-- "0..*"'
+'--*'
+GameWorld "1" *-- "0..*" Player
+GameWorld "1" *-- "0..*" EventManager
+GameWorld "1" *-- "0..*" Area
+GameWorld "1" *-- "0..*" NPC
+
+NPC "0..*" *-- "1" Behavior
+EventPrefab "0..*" o-- "0..*" Behavior
+
+EventInstance <-- EventPrefab : <<create>>
+
+EventPrefab o-- StartTrigger
+EventPrefab o-- EndTrigger
+
+Trigger --|> StartTrigger
+Trigger --|> EndTrigger
+
+EventQueue *-- EventInstance
+EventManager *-- EventQueue
+
+NPC o-- EventInstance
+
+RunningEventsList *-- EventInstance
+EventManager *-- RunningEventsList
+
+EventRequestList *-- EventPrefab
+EventManager *-- EventRequestList
+
+EventChain o-- EventPrefab
+EventChain o-- EventChain
+Quest <|-- EventChain
+
+Scripted <|-- EventPrefab
+Emergent <|-- EventPrefab
+' Task --|> EventPrefab
+
+Area "0..1" o-- "0..1" EventManager
+
+@enduml

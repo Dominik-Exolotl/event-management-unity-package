@@ -1,0 +1,99 @@
+@startuml Prototype Game
+class Ovce{
+    'Methods:'
+    bééé()
+    jez()
+    schovat_se()
+    jdi(float x, float z)
+}
+
+class Beran{
+    'Methods:'
+    duel()
+    obrana()
+}
+
+class Pastvina{
+
+}
+
+class Přístřešek{
+
+}
+
+class Událost{
+
+}
+
+object "Déšť: Událost" as Déšť{
+    'Attributes:'
+    priorita = 3
+    'Methods:'
+    Ovce.schovat_se()
+}
+
+object "Útok_vlka: Událost" as Útok_vlka{
+    'Attributes:'
+    priorita = 10
+    'Methods:'
+    Objekt != Beran ? Ovce.schovat_se() : Beran.obrana()
+}
+
+object "Příchod_hráče: Událost" as Příchod_hráče{
+    'Attributes:'
+    priorita = 2
+    'Methods:'
+    Ovce.bééé()
+
+}
+
+object "RITUÁL: Událost" as Rituál{
+    'Attributes:'
+    priorita = 8
+    'Methods:'
+    Ovce.jdi(pentagram.x, pentagram.z)
+}
+
+object "Souboj_beranů: Událost" as Souboj{
+    'Attributes:'
+    priorita = 4
+    'Methods:'
+    Beran.duel()
+}
+
+object "Útěk: Událost" as Útěk{
+    'Attributes:'
+    priorita = 4
+    npc_predicate = {return GetComponent<Sheep> != null}
+    'Methods:'
+    Ovce.uteč()
+}
+
+Událost --|> Souboj
+Událost --|> Rituál
+Událost --|> Příchod_hráče
+Událost --|> Útok_vlka
+Událost --|> Déšť
+Událost --|> Útěk
+
+Ovce ..> Příchod_hráče
+Ovce ..> Útok_vlka
+Beran ..> Souboj
+
+Ovce --|> Beran
+Ovce o--o Pastvina
+Ovce o--o Přístřešek
+
+
+note bottom of Útok_vlka
+- mohlo by být jednak invokováno ovcemi, když ho zahlídnou (tedy vlk se nějak chová, dokud se nepřiblíží)
+- alternativně tuto událost prostě zahlásí EventManager a spawnne vlka a uvede všechny ovce v paniku
+end note
+
+note top of Událost
+Přínos eventů
+- lepší řešení priorit na vyšší úrovni, než behaviorální strom (chování by mělo být v pořádku)
+- efektivnější vyhodnocení
+Nevýhody:
+- míň efektivní definice - potřeba psát mnoho behaviorálních stromů
+end note
