@@ -41,7 +41,7 @@ public class EventManager : MonoBehaviour
         CheckSelfRequests();
         checkRequests();
         removeInvalidRunning();
-        Debug.Log("Dict check: " + (handled_NPCs_Dict.Keys.SequenceEqual(handled_NPCsL) && handled_NPCs_Dict.Values.SequenceEqual(handled_NPCsR)));
+        // Debug.Log("Dict check: " + (handled_NPCs_Dict.Keys.SequenceEqual(handled_NPCsL) && handled_NPCs_Dict.Values.SequenceEqual(handled_NPCsR)));
     }
 
     // check if events should continue running (via end trigger)
@@ -129,13 +129,14 @@ public class EventManager : MonoBehaviour
         BaseEvent newEvent = newEventGO.GetComponent<BaseEvent>();
         newEvent.Request = request;
         Debug.Log("Event " + request.name + " generic status: " + request.is_generic + " spawner status: " + request.is_spawner);
+        bool genericFound = true;
         if (request.is_generic && request.is_spawner)
         {
             GenericAndSpawnerEvent newSpecialEvent = (GenericAndSpawnerEvent)newEvent;
             newSpecialEvent.SpawnNPCs();
-            pickNPCs(newSpecialEvent);
+            genericFound = pickNPCs(newSpecialEvent);
         }
-        if (request.is_generic) { pickNPCs((GenericEvent)newEvent); }
+        if (request.is_generic) { genericFound = pickNPCs((GenericEvent)newEvent); }
         if (request.is_spawner)
         {
             SpawnerEvent newSpawnerEvent = (SpawnerEvent)newEvent; // request points to the original, newEvent to the running event
@@ -147,11 +148,21 @@ public class EventManager : MonoBehaviour
             //      but not hindering the usage of the package by the user and (most importantly, I quess) actually functional
             newSpawnerEvent.SpawnNPCs();
         }
+
+        if (!genericFound)
+        {
+            Debug.Log("Starting event " + request.name + " failed!");
+            running_events.Remove(newEventGO);
+            Destroy(newEventGO);
+            return;
+        }
+
         Debug.Log("GOs to be asigned.");
         newEvent.assignGOs();
 
         foreach (GameObject set_npc in newEvent.getAssignedNPCs())
         {
+            if (!handled_NPCs_Dict.ContainsKey(set_npc)) continue;
             if (handled_NPCs_Dict[set_npc] != null)
             {
                 handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().RemoveNPC(set_npc);
@@ -166,21 +177,34 @@ public class EventManager : MonoBehaviour
 
     }
 
-    private void pickNPCs(GenericEvent generate_for) {
+    private bool pickNPCs(GenericEvent generate_for) {
+        Debug.Log("Choosing NPC GOs for " + generate_for.name);
         foreach (string npc_name in generate_for.npc_predicates.Keys)
         {
-            // This doesn't do random nor does it do distance based searching, but oh well, will do for now
+            if (generate_for.assignedNPCs[npc_name] != null) continue;
+            if (generate_for.npc_predicates[npc_name] == null)
+            {
+                Debug.LogError(npc_name + " from event " + generate_for.name + " doesn't have a predicate or a GameObject");
+                return false;
+            }
+
             generate_for.AssignNPC(npc_name, handled_NPCsL //TODO: dictionary
-                                                    .Where(npc => isNPCValidPick(npc_name, npc, handled_NPCsR[handled_NPCsL.IndexOf(npc)], generate_for))
                                                     .Where(npc => generate_for.npc_predicates[npc_name].Evaluate(npc))
-                                                    .First());
+                                                    .Where(npc => isNPCValidPick(npc_name, npc, handled_NPCsR[handled_NPCsL.IndexOf(npc)], generate_for))
+                                                    .FirstOrDefault());
+            if (generate_for.assignedNPCs[npc_name] == null && generate_for.isNPCEssential(npc_name))
+            {
+                Debug.Log(npc_name + " continued to be null after looking for fitting npc, but " + npc_name + " is essential for " + generate_for.name);
+                return false;
+            }
         }
+        return true;
     }
 
     private bool isNPCValidPick(string name, GameObject npc, GameObject runningEventGO, BaseEvent requestedEvent)
     {
+        if (runningEventGO == null) { return true; }
         BaseEvent runningEvent = runningEventGO.GetComponent<BaseEvent>();
-        if (runningEvent == null) {return true;}
         if (runningEvent.isNPCEssential(name) && !requestedEvent.isNPCEssential(npc)) { return false; }
         if (!runningEvent.isNPCEssential(name) && requestedEvent.isNPCEssential(npc)) { return true; }
         if (runningEvent.isNPCEssential(name) && runningEvent.priority < requestedEvent.priority) { invalid_events.Add(runningEventGO); }

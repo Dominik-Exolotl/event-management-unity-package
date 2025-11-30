@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
@@ -28,22 +29,18 @@ public class NPCscript : MonoBehaviour
         StartLogic();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        readEventCalls = (List<BaseEvent>)behaviorQueue.Keys;
-    }
-
     private void giveSelfBehavior()
     {
         BehaviorGraphAgent givenBehavior;
         if (behaviorQueue.Count <= 0)
-        { 
+        {
+            Debug.Log("Giving self initialBehavior");
             givenBehavior = initialBehavior;
         }
         else
         {
-            givenBehavior = behaviorQueue[behaviorQueue.Keys[-1]];
+            Debug.Log("Giving self behavior from " + behaviorQueue.Keys[^1].name);
+            givenBehavior = behaviorQueue[behaviorQueue.Keys[^1]];
         }
         GetComponent<BehaviorGraphAgent>().Graph = givenBehavior.Graph;
         GetComponent<BehaviorGraphAgent>().Init();
@@ -62,13 +59,16 @@ public class NPCscript : MonoBehaviour
 
     public GameObject RemoveBehavior(BaseEvent behaviorEvent)
     {
-        bool wasLast = behaviorQueue.Keys[-1] == behaviorEvent;
+        if (behaviorEvent == null || behaviorQueue.Count == 0) return null;
+        bool wasLast = behaviorQueue.Keys[^1] == behaviorEvent;
+        Debug.Log("Removed behavior " + (behaviorQueue.Keys[^1] == behaviorEvent) + " queue now " + behaviorQueue.Count);
         behaviorQueue.Remove(behaviorEvent);
         if (wasLast)
         {
             giveSelfBehavior();
         }
-        return behaviorQueue.Count > 0 ? behaviorQueue.Keys[-1].gameObject : null;
+        readEventCalls = behaviorQueue.Keys.ToList();
+        return behaviorQueue.Count > 0 ? behaviorQueue.Keys[^1].gameObject : null;
 
     }
 
@@ -76,22 +76,29 @@ public class NPCscript : MonoBehaviour
 
     public void EnqueueBehavior(BehaviorGraphAgent newBehavior, BaseEvent behaviorEvent)
     {
-        if (behaviorQueue.Keys[-1].CompareTo(behaviorEvent) > 0 && !behaviorEvent.can_queue_behavior)
+        Debug.Log("asdfghjklù" + behaviorQueue.Count);
+        if (behaviorQueue.Count <= 0)
+        {
+            behaviorQueue.Add(behaviorEvent, newBehavior);
+            giveSelfBehavior();
+            readEventCalls = behaviorQueue.Keys.ToList();
+            return;
+        }
+
+        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) > 0 && !behaviorEvent.can_queue_behavior)
         {
             return;
         }
-        if (behaviorQueue.Keys[-1].CompareTo(behaviorEvent) <= 0 && behaviorQueue.Keys[-1].can_queue_behavior)
+        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) <= 0 && !behaviorQueue.Keys[^1].can_queue_behavior)
         {
-            behaviorQueue.Remove(behaviorQueue.Keys[-1]);
+            behaviorQueue.Remove(behaviorQueue.Keys[^1]);
         }
-        else
-        {
-            behaviorQueue.Add(behaviorEvent, newBehavior);
-        }
-        if (behaviorQueue.Count <= 0 || behaviorQueue.Keys[-1].CompareTo(behaviorEvent) <= 0)
+        behaviorQueue.Add(behaviorEvent, newBehavior);
+        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) <= 0)
         {
             giveSelfBehavior();
         }
+        readEventCalls = behaviorQueue.Keys.ToList();
     }
 
     public void setManager(EventManager func_caller)

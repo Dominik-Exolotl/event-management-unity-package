@@ -39,7 +39,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2806764129013449970}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
@@ -69,7 +69,7 @@ MonoBehaviour:
         GUID:
           m_Value0: 10130437370850764589
           m_Value1: 12063887394876953352
-        Name: otherSheepName
+        Name: Other-Name
         m_Value: 
     - rid: 25742392702009825
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
@@ -120,6 +120,7 @@ Transform:
   - {fileID: 4430696595705863598}
   - {fileID: 4258241422158456951}
   - {fileID: 257477004350060451}
+  - {fileID: 704305546022904514}
   m_Father: {fileID: 2403529366415361641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5685348071559358631
@@ -138,6 +139,7 @@ MonoBehaviour:
   description: 
   priority: 0
   can_be_postponed: 1
+  can_queue_behavior: 1
   is_generic: 1
   is_spawner: 0
   max_concurent: 1
@@ -150,13 +152,62 @@ MonoBehaviour:
   - other
   npcGOs:
   - {fileID: 6409776204943880528}
+  - {fileID: 0}
   npcBehaviorTrees:
   - {fileID: 804265100890968336}
   - {fileID: 2115962898548080134}
   essentialNPCs:
   - self
   - other
-  predicates: []
+  predicates:
+  - {fileID: 0}
+  - {fileID: 6061486169646089899}
+--- !u!1 &4028163657635556148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 704305546022904514}
+  - component: {fileID: 6061486169646089899}
+  m_Layer: 0
+  m_Name: OtherSheepPredicate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &704305546022904514
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4028163657635556148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7315251334764985922}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6061486169646089899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4028163657635556148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f2ab4a6840cf234a85869cfcc62ef37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CourtingNPCPredScript
+  instigator: {fileID: 6409776204943880528}
+  maxDistance: 5
 --- !u!1 &6409776204943880528
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,6 +339,7 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 8654517141672296645
   - rid: 25742027074307061
+  - rid: 25742460085338762
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
@@ -301,6 +353,14 @@ MonoBehaviour:
           m_Value1: 8161665746364297918
         Name: PlayerEncounteredEvent
         m_Value: {fileID: 0}
+    - rid: 25742460085338762
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 408924631073720427
+          m_Value1: 13771472198747462751
+        Name: CourtingEvent
+        m_Value: {fileID: 2875283609567305745}
     - rid: 8654517141672296645
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -348,6 +408,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29272748253e8004da63c232ee3ca359, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sheep
+  initialBehavior: {fileID: 0}
+  readEventCalls: []
   hunger: 0.8
   eatRate: 0.2
   wanderSpeed: 2
@@ -436,7 +498,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8834175155480312828}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
@@ -465,7 +527,7 @@ MonoBehaviour:
         GUID:
           m_Value0: 10130437370850764589
           m_Value1: 12063887394876953352
-        Name: otherSheepName
+        Name: Other-Name
         m_Value: other
     - rid: 25742393694487238
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Behavior;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -34,7 +35,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     // Assign actuall NPC GOs to their string name within the event.
     [SerializeField] protected List<string> npcNames;
     [SerializeField] protected List<GameObject> npcGOs;
-    protected Dictionary<string, GameObject> assignedNPCs = new Dictionary<string, GameObject>();
+    public Dictionary<string, GameObject> assignedNPCs { get; protected set; } = new Dictionary<string, GameObject>();
     protected Dictionary<GameObject, string> NPCAssignedAs = new Dictionary<GameObject, string>(); // This may be vehemently stupid
 
     [SerializeField] private List<BehaviorGraphAgent> npcBehaviorTrees;
@@ -80,14 +81,19 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         return new List<GameObject>(assignedNPCs.Values);
     }
 
+
     public void assignGOs()
     {
         for (int i = 0; i < npcNames.Count; i++) 
         {
             if (NPCAssignedAs.ContainsKey(npcGOs[i])) continue;
-            if (npcGOs[i] == null) // has to be here for uninstantiated generic events
+            if (npcGOs[i] == null && !is_generic) // has to be here for uninstantiated generic events
             {
                 Debug.LogError("NPC " + npcNames[i] + " in event " + this.name + " doesn't have an assigned GameObject!");
+                continue;
+            }
+            else if (npcGOs[i] == null)
+            {
                 continue;
             }
             NPCAssignedAs.Add(npcGOs[i], npcNames[i]);
@@ -162,19 +168,34 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
             foreach (var variable in newBehavior.BlackboardReference.Blackboard.Variables)
             {
+                Debug.Log("Giving " + variable.Type + " variable " + variable.Name + " with value " + variable.ObjectValue + " to npc " + npcName + " in event " + this.name);
+                /*
+                Debug.Log("basic check: " + (variable.ObjectValue == null));
+                Debug.Log("valueequals(): " + variable.ValueEquals(null));
+                Debug.Log("isUnityNull(): " + variable.IsUnityNull());
+                Debug.Log("(object) == default(GameObject: " + ((object)variable.ObjectValue == default(GameObject)));
+                Debug.Log("(object) == null: " + ((object)variable.ObjectValue == null));
+                if (variable.Type == typeof(GameObject))
+                {
+                    Debug.Log("(Gameobject) == null: " + ((GameObject)variable.ObjectValue == null));
+                    Debug.Log("(GameOBject).gameObject == null: " + (((GameObject)variable.ObjectValue).gameObject == null));
+                }*/
                 // GO variable found, variable /NPCname/-Name to be used
-                if (variable.Type == typeof(GameObject) && variable.ObjectValue == null)
+                if (variable.Type == typeof(GameObject) && ((GameObject)variable.ObjectValue == null))
                 {
                     // /NPCname/-Name string variable already found and resolved to assigned GO
                     if (VariableNameToGO.Keys.Contains(variable.Name + "-Name"))
                     {
+                        Debug.Log("Variable " + variable.Name + " immediately retrieved to " + variable.Name + "-Name");
                         newBehavior.BlackboardReference.SetVariableValue(variable.Name, VariableNameToGO[variable.Name + "-Name"]);
                     }
                     // /NPCname/-Name string variable not yet found, being looked for
                     else
                     {
+                        Debug.Log("Variable " + variable.Name + " added to NotPickedGenericNPCBlackboardNames");
                         NotPickedGenericNPCBlackboardNames.Add(variable.Name);
                     }
+                    continue;
                 }
 
                 // string variable holding the event name of an NPC found
@@ -182,7 +203,8 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                 {
 
                     // Invalid npc name and null GO check
-                    if (assignedNPCs.ContainsKey((string) variable.ObjectValue))
+                    if ((string)variable.ObjectValue == "") continue;
+                    if (!assignedNPCs.ContainsKey((string) variable.ObjectValue))
                     {
                         Debug.LogError("NPC with name " + variable.ObjectValue + " in event " + gameObject.name + " not found in the porting of Blackboard variables!");
                         continue;
@@ -197,14 +219,17 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     // corresponding Blackboard GO variable previously already found
                     if (NotPickedGenericNPCBlackboardNames.Contains(variable.Name.Split("-")[0]))
                     {
+                        Debug.Log("Variable " + variable.Name + " immediately assigned to " + variable.Name.Split("-")[0]);
                         newBehavior.BlackboardReference.SetVariableValue(variable.Name.Split("-")[0], CorrespondingNPC);
                     }
 
                     // corresponding Blackboard GO variable not yet found
                     else
                     {
-                        VariableNameToGO.Add((string)variable.ObjectValue, CorrespondingNPC);
+                        Debug.Log("Variable " + variable.Name + " added to VariableNameToGO");
+                        VariableNameToGO.Add(variable.Name, CorrespondingNPC);
                     }
+                    continue;
                 }
 
                 // Replaces the hidden NPCs in the original (request) version of a spawner event with ones actually used by this event
@@ -216,8 +241,8 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     continue;
                 }
 
-                behavingNPC.GetComponent<NPCscript>().EnqueueBehavior(newBehavior, this);
             }
+            behavingNPC.GetComponent<NPCscript>().EnqueueBehavior(newBehavior, this);
         }
         return true;
     }
@@ -228,7 +253,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         {
             return;
         }
-        assignedNPCs.Remove(NPCAssignedAs[npc]);
+        assignedNPCs[NPCAssignedAs[npc]] = null;
         npcGOs.Remove(npc);
         NPCAssignedAs.Remove(npc);
         npc.GetComponent<NPCscript>().RemoveBehavior(this);

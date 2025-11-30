@@ -29,8 +29,10 @@ public class GenericEvent : BaseEvent
     {
         if (assignee != null && npc_predicates[assign_to].Evaluate(assignee))
         {
+            Debug.Log("Assigning NPC " + assignee.name + " as " + assign_to + " in event " + this.name);
             assignedNPCs[assign_to] = assignee;
             NPCAssignedAs[assignee] = assign_to;
+            npcGOs[npcNames.IndexOf(assign_to)] = assignee; // for visibility in editor
         }
     }
 
