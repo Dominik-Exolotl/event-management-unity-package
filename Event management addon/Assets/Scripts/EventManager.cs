@@ -38,10 +38,10 @@ public class EventManager : MonoBehaviour
     public void Update()
     {
         checkEndedRunning();
-        //checkQueue();
         CheckSelfRequests();
         checkRequests();
         removeInvalidRunning();
+        Debug.Log("Dict check: " + (handled_NPCs_Dict.Keys.SequenceEqual(handled_NPCsL) && handled_NPCs_Dict.Values.SequenceEqual(handled_NPCsR)));
     }
 
     // check if events should continue running (via end trigger)
@@ -66,7 +66,8 @@ public class EventManager : MonoBehaviour
                     
                     if (handled_NPCsL.Contains(npc))
                     {
-                        handled_NPCsR[handled_NPCsL.IndexOf(npc)] = npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent); ; // yes, this is incredibly ugly now; TODO: fix this - create a SerializableDictionary wrapper
+                        handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);
+                        handled_NPCsR[handled_NPCsL.IndexOf(npc)] = handled_NPCs_Dict[npc]; // yes, this is incredibly ugly now; TODO: fix this - create a SerializableDictionary wrapper
                     }
                 }
                 Destroy(running_events[i]);
@@ -193,7 +194,8 @@ public class EventManager : MonoBehaviour
             BaseEvent invalidEvent = invalidEventGO.GetComponent<BaseEvent>();
             foreach (GameObject npc in invalidEvent.getAssignedNPCs())
             {
-                handled_NPCsR[handled_NPCsL.IndexOf(npc)] = null; // TODO: Dictionary
+                handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(invalidEvent);
+                handled_NPCsR[handled_NPCsL.IndexOf(npc)] = handled_NPCs_Dict[npc];
             }
             running_events.Remove(invalidEventGO);
             invalidEvent.DecrementInstance();

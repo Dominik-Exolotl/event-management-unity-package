@@ -180,13 +180,14 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                 // string variable holding the event name of an NPC found
                 if (variable.Type == typeof(string) && variable.Name.Contains("-Name"))
                 {
+
+                    // Invalid npc name and null GO check
                     if (assignedNPCs.ContainsKey((string) variable.ObjectValue))
                     {
                         Debug.LogError("NPC with name " + variable.ObjectValue + " in event " + gameObject.name + " not found in the porting of Blackboard variables!");
                         continue;
                     }
                     GameObject CorrespondingNPC = assignedNPCs[(string)variable.ObjectValue];
-
                     if (CorrespondingNPC == null)
                     {
                         Debug.LogError("NPC with name " + variable.ObjectValue + " in event " + gameObject.name + " does not have an assigned GameObject during the porting of Blackboard variables!");
@@ -230,6 +231,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         assignedNPCs.Remove(NPCAssignedAs[npc]);
         npcGOs.Remove(npc);
         NPCAssignedAs.Remove(npc);
+        npc.GetComponent<NPCscript>().RemoveBehavior(this);
     }
 
     public void IncrementInstance()

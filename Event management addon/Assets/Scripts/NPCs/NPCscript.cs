@@ -10,7 +10,7 @@ public class NPCscript : MonoBehaviour
     // [SerializeField] public List<BehaviorGraphAgent> behaviorQueue {  protected set; get; } = new List<BehaviorGraphAgent>();
     // Here for readability in editor
 
-    [SerializeField] BehaviorGraphAgent initialBehavior;
+    [SerializeField] private BehaviorGraphAgent initialBehavior;
 
     [SerializeField] private List<BaseEvent> readEventCalls = new List<BaseEvent>();
     private SortedList<BaseEvent, BehaviorGraphAgent> behaviorQueue = new SortedList<BaseEvent, BehaviorGraphAgent>();
