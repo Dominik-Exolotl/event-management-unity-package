@@ -10,8 +10,7 @@ public class EventManager : MonoBehaviour
     [SerializeField]
     private List<GameObject> handled_NPCsR = new List<GameObject>(); //events
     private Dictionary<GameObject, GameObject> handled_NPCs_Dict = new Dictionary<GameObject, GameObject>();
-    //private Dictionary<GameObject, BaseEvent> handled_NPCs = new Dictionary<GameObject, BaseEvent>();
-    // I could definitely just fill this dict at start with the values from the lists...
+    
 
     private List<GameObject> running_events = new List<GameObject>(); // instances of event prefabs
     private List<GameObject> invalid_events = new List<GameObject>(); // invalid instances of event prefabs
@@ -61,7 +60,7 @@ public class EventManager : MonoBehaviour
             if (runningEvent.ShouldEnd())
             {
                 Debug.Log(runningEvent.name + " has been ended");
-                foreach (GameObject npc in runningEvent.getAssignedNPCs())
+                foreach (GameObject npc in runningEvent.getAssignedAndOvertakenNPCs())
                 {
                     
                     if (handled_NPCsL.Contains(npc))
@@ -124,7 +123,6 @@ public class EventManager : MonoBehaviour
     {
         request.IncrementInstance();
         GameObject newEventGO = Instantiate(request.Prefab);
-        // this currently works wrong, as Start() probably didn't happen for the newEventGO yet
         running_events.Add(newEventGO);
         BaseEvent newEvent = newEventGO.GetComponent<BaseEvent>();
         newEvent.Request = request;
@@ -140,12 +138,6 @@ public class EventManager : MonoBehaviour
         if (request.is_spawner)
         {
             SpawnerEvent newSpawnerEvent = (SpawnerEvent)newEvent; // request points to the original, newEvent to the running event
-            //TODO: solve this issue - the copying of the original leads to Blackboard variables still pointing to the original, uncopied version of the GO
-            //      a solution would be to require the usage of npc names - they are always resolved within the event and should be wholy descriptive
-            //      returning to prefabs would fix this issue, but break a lot of other stuff
-            //      is there a more clever solution?
-            //      you could check all the blackboards for a reference to the spawned npcs and replace them with the new ones - computationally expensive,
-            //      but not hindering the usage of the package by the user and (most importantly, I quess) actually functional
             newSpawnerEvent.SpawnNPCs();
         }
 
@@ -165,7 +157,7 @@ public class EventManager : MonoBehaviour
             if (!handled_NPCs_Dict.ContainsKey(set_npc)) continue;
             if (handled_NPCs_Dict[set_npc] != null)
             {
-                handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().RemoveNPC(set_npc);
+                handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().OvertakeNPC(set_npc);
             }
             handled_NPCsR[handled_NPCsL.IndexOf(set_npc)] = newEventGO;
             handled_NPCs_Dict[set_npc] = newEventGO;
@@ -192,22 +184,29 @@ public class EventManager : MonoBehaviour
                                                     .Where(npc => generate_for.npc_predicates[npc_name].Evaluate(npc))
                                                     .Where(npc => isNPCValidPick(npc_name, npc, handled_NPCsR[handled_NPCsL.IndexOf(npc)], generate_for))
                                                     .FirstOrDefault());
+
             if (generate_for.assignedNPCs[npc_name] == null && generate_for.isNPCEssential(npc_name))
             {
                 Debug.Log(npc_name + " continued to be null after looking for fitting npc, but " + npc_name + " is essential for " + generate_for.name);
                 return false;
             }
+            Debug.Log(generate_for.assignedNPCs[npc_name] + " picked in place of " + npc_name + " in event " + generate_for.name);
         }
         return true;
     }
 
     private bool isNPCValidPick(string name, GameObject npc, GameObject runningEventGO, BaseEvent requestedEvent)
     {
-        if (runningEventGO == null) { return true; }
+        if (runningEventGO == null) return true;
+        if (requestedEvent.getAssignedNPCs().Contains(npc)) return false; // npc already picked for this event
         BaseEvent runningEvent = runningEventGO.GetComponent<BaseEvent>();
-        if (runningEvent.isNPCEssential(name) && !requestedEvent.isNPCEssential(npc)) { return false; }
-        if (!runningEvent.isNPCEssential(name) && requestedEvent.isNPCEssential(npc)) { return true; }
-        if (runningEvent.isNPCEssential(name) && runningEvent.priority < requestedEvent.priority) { invalid_events.Add(runningEventGO); }
+        if (runningEvent.isNPCEssential(name) && !requestedEvent.isNPCEssential(npc)) return false;
+        if (!runningEvent.isNPCEssential(name) && requestedEvent.isNPCEssential(npc)) return true;
+        if (runningEvent.isNPCEssential(name) && runningEvent.priority < requestedEvent.priority)
+        {
+            invalid_events.Add(runningEventGO);
+            npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);
+        }
         return runningEvent.priority < requestedEvent.priority; //is essential in both or is not essential in both
     }
 
@@ -216,7 +215,7 @@ public class EventManager : MonoBehaviour
         foreach (GameObject invalidEventGO in invalid_events)
         {
             BaseEvent invalidEvent = invalidEventGO.GetComponent<BaseEvent>();
-            foreach (GameObject npc in invalidEvent.getAssignedNPCs())
+            foreach (GameObject npc in invalidEvent.getAssignedAndOvertakenNPCs())
             {
                 handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(invalidEvent);
                 handled_NPCsR[handled_NPCsL.IndexOf(npc)] = handled_NPCs_Dict[npc];
@@ -234,7 +233,13 @@ public class EventManager : MonoBehaviour
 
     }
 
-
+    public void StopHandling(GameObject npc)
+    {
+        if (npc == null) return;
+        handled_NPCsR.RemoveAt(handled_NPCsL.IndexOf(npc));
+        handled_NPCsL.Remove(npc);
+        handled_NPCs_Dict.Remove(npc);
+    }
 
     public void Request(BaseEvent request){
         event_requests.Add(request);

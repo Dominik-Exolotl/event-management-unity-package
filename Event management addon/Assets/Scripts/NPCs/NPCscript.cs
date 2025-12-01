@@ -3,6 +3,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
+using Unity.VisualScripting;
 
 public class NPCscript : MonoBehaviour
 {
@@ -19,7 +20,23 @@ public class NPCscript : MonoBehaviour
     
     protected void StartLogic()
     {
-        initialBehavior = GetComponent<BehaviorGraphAgent>();
+        GameObject initBehaviorHolder = new GameObject("initialBehavior");
+        initBehaviorHolder.transform.SetParent(this.transform, false);
+        initBehaviorHolder.AddComponent<BehaviorGraphAgent>();
+        initBehaviorHolder.GetComponent<BehaviorGraphAgent>().enabled = false;
+        initialBehavior = initBehaviorHolder.GetComponent<BehaviorGraphAgent>();
+        initialBehavior.Graph = GetComponent<BehaviorGraphAgent>().Graph;
+        initialBehavior.Init();
+        foreach (var variable in GetComponent<BehaviorGraphAgent>().BlackboardReference.Blackboard.Variables)
+        {
+
+            if (variable.Name == "Self")
+            {
+                continue;
+            }
+
+            initialBehavior.BlackboardReference.SetVariableValue(variable.Name, variable.ObjectValue);
+        }
         blackboard = GetComponent<BehaviorGraphAgent>().BlackboardReference;
     }
 
@@ -54,12 +71,12 @@ public class NPCscript : MonoBehaviour
 
             GetComponent<BehaviorGraphAgent>().BlackboardReference.SetVariableValue(variable.Name, variable.ObjectValue);
         }
-
+        Debug.Log("Finished giving self behavior");
     }
 
     public GameObject RemoveBehavior(BaseEvent behaviorEvent)
     {
-        if (behaviorEvent == null || behaviorQueue.Count == 0) return null;
+        if (behaviorEvent == null || behaviorQueue.Count == 0 || !behaviorQueue.ContainsKey(behaviorEvent)) return null;
         bool wasLast = behaviorQueue.Keys[^1] == behaviorEvent;
         Debug.Log("Removed behavior " + (behaviorQueue.Keys[^1] == behaviorEvent) + " queue now " + behaviorQueue.Count);
         behaviorQueue.Remove(behaviorEvent);
@@ -72,11 +89,13 @@ public class NPCscript : MonoBehaviour
 
     }
 
-
+    public bool IsQueued(BaseEvent behaviorEvent)
+    {
+        return behaviorQueue.ContainsKey(behaviorEvent);
+    }
 
     public void EnqueueBehavior(BehaviorGraphAgent newBehavior, BaseEvent behaviorEvent)
     {
-        Debug.Log("asdfghjklù" + behaviorQueue.Count);
         if (behaviorQueue.Count <= 0)
         {
             behaviorQueue.Add(behaviorEvent, newBehavior);
@@ -104,5 +123,11 @@ public class NPCscript : MonoBehaviour
     public void setManager(EventManager func_caller)
     {
         this.eventManager = func_caller;
+    }
+
+    private void OnDestroy()
+    {
+        if (eventManager != null) { eventManager.StopHandling(gameObject); }
+        
     }
 }

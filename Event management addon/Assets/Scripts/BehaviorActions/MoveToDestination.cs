@@ -12,7 +12,7 @@ public partial class MoveToDestination : Action
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<float> Tolerance;
     [SerializeReference] public BlackboardVariable<GameObject> Destination;
-    // well this is surprising...
+
     protected override Status OnStart()
     {
         return Status.Running;
@@ -20,6 +20,15 @@ public partial class MoveToDestination : Action
 
     protected override Status OnUpdate()
     {
+        Debug.Log(Self.Value.name + "'s current destination: " + Destination.Name);
+        if ( Self.Value.GetComponent<BehaviorGraphAgent>().Graph.name.Contains("Courting") && (Destination == null || Destination.Value == null))
+        {
+            GameObject actualDestination;
+            Self.Value.GetComponent<BehaviorGraphAgent>().BlackboardReference.GetVariableValue("Other", out actualDestination);
+            Debug.Log("Funnily enough, I could potentially get it through self: " + actualDestination);
+            return Self.Value.GetComponent<GenericNPC>().moveTo(new Vector2(actualDestination.transform.position.x, actualDestination.transform.position.z), Tolerance) ? Status.Success : Status.Running;
+
+        }
         if (Destination == null || Destination.Value == null)
         {
             return Status.Failure;

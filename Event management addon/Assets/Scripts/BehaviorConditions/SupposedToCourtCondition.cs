@@ -27,7 +27,11 @@ public partial class SupposedToCourtCondition : Condition
             {
                 continue;
             }
-            if (Vector3.Distance(other.transform.position, Self.Value.transform.position) <= Distance) return true;
+            if (Vector3.Distance(other.transform.position, Self.Value.transform.position) <= Distance)
+            {
+                Self.Value.GetComponent<Sheep>().wantsToCourt = true;
+                return true;
+            }
         }
         return false;
     }

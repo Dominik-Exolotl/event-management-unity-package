@@ -22,26 +22,19 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     [SerializeField] private PredicateScript denial_predicate;
     [SerializeField] private PredicateScript end_predicate;
     [SerializeField] private PredicateScript start_predicate;
-    // The List<string> can be used for arguments later; Gonna be used empty for now
-    //TODO: write a should_deny()
-    //[SerializeField]
-    //private Predicate<List<string>> start_trigger; // null = npc request
-    //TODO: write a should_start()
-    //[SerializeField]
-    //private Predicate<List<string>> end_trigger; // TODO: figure out what null does here
-    //TODO: write a should_end()
-    // Makes more sense for each to be written manually - it is not easy to categorise everything pottentialy required
 
     // Assign actuall NPC GOs to their string name within the event.
     [SerializeField] protected List<string> npcNames;
     [SerializeField] protected List<GameObject> npcGOs;
     public Dictionary<string, GameObject> assignedNPCs { get; protected set; } = new Dictionary<string, GameObject>();
+    // add like a List<string> overtakenNPCsNames for NPCs taken over by other events
     protected Dictionary<GameObject, string> NPCAssignedAs = new Dictionary<GameObject, string>(); // This may be vehemently stupid
+    private Dictionary<string, GameObject> overtakenNPCs = new Dictionary<string, GameObject>();
 
     [SerializeField] private List<BehaviorGraphAgent> npcBehaviorTrees;
     private Dictionary<string, BehaviorGraphAgent> NPCBehavior = new Dictionary<string, BehaviorGraphAgent>();
 
-    [SerializeField] private List<string> essentialNPCs = new List<string>(); // Welp, this should've been a set...
+    [SerializeField] private List<string> essentialNPCs = new List<string>(); // NPCs without whom the event should no longer keep running
     //[SerializeField]
     //private HashSet<string> nonEssentialNPCs = new HashSet<string>();
 
@@ -81,6 +74,14 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         return new List<GameObject>(assignedNPCs.Values);
     }
 
+    public List<GameObject> getAssignedAndOvertakenNPCs()
+    {
+        var allNPCs = new List<GameObject>(assignedNPCs.Values);
+        allNPCs.AddRange(new List<GameObject>(overtakenNPCs.Values));
+        return allNPCs;
+
+    }
+
 
     public void assignGOs()
     {
@@ -103,19 +104,18 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     public bool ShouldDeny()
     {
-        Debug.Log(name + max_concurent + instance_cnt);
         if (max_concurent != -1 && instance_cnt >= max_concurent) { return true; }
         if (denial_predicate == null) { return false; }
         return denial_predicate.Evaluate();
     } 
 
-    public virtual bool ShouldStart()
+    public bool ShouldStart()
     {
         if (start_predicate == null) { return true; }
         return start_predicate.Evaluate();
     }
 
-    public virtual bool ShouldEnd()
+    public bool ShouldEnd()
     {
         foreach (string npcName in essentialNPCs)
         {
@@ -134,7 +134,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                 break;
             }
         }
-        if (!foundNonNull) return false;
+        if (!foundNonNull && overtakenNPCs.Count == 0) return false;
         if (end_predicate == null) return false;
         return end_predicate.Evaluate();
     }
@@ -168,18 +168,6 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
             foreach (var variable in newBehavior.BlackboardReference.Blackboard.Variables)
             {
-                Debug.Log("Giving " + variable.Type + " variable " + variable.Name + " with value " + variable.ObjectValue + " to npc " + npcName + " in event " + this.name);
-                /*
-                Debug.Log("basic check: " + (variable.ObjectValue == null));
-                Debug.Log("valueequals(): " + variable.ValueEquals(null));
-                Debug.Log("isUnityNull(): " + variable.IsUnityNull());
-                Debug.Log("(object) == default(GameObject: " + ((object)variable.ObjectValue == default(GameObject)));
-                Debug.Log("(object) == null: " + ((object)variable.ObjectValue == null));
-                if (variable.Type == typeof(GameObject))
-                {
-                    Debug.Log("(Gameobject) == null: " + ((GameObject)variable.ObjectValue == null));
-                    Debug.Log("(GameOBject).gameObject == null: " + (((GameObject)variable.ObjectValue).gameObject == null));
-                }*/
                 // GO variable found, variable /NPCname/-Name to be used
                 if (variable.Type == typeof(GameObject) && ((GameObject)variable.ObjectValue == null))
                 {
@@ -247,16 +235,36 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         return true;
     }
 
-    public void RemoveNPC(GameObject npc)
+    public void OvertakeNPC(GameObject npc)
     {
-        if (!NPCAssignedAs.ContainsKey(npc))
+        if (npc == null || !NPCAssignedAs.ContainsKey(npc))
         {
             return;
+        }
+        if (can_queue_behavior)
+        {
+            overtakenNPCs.Add(NPCAssignedAs[npc], npc);
+        }
+        else
+        {
+            npc.GetComponent<NPCscript>().RemoveBehavior(this);
         }
         assignedNPCs[NPCAssignedAs[npc]] = null;
         npcGOs.Remove(npc);
         NPCAssignedAs.Remove(npc);
-        npc.GetComponent<NPCscript>().RemoveBehavior(this);
+    }
+
+    public void ReinstateNPC(GameObject npc)
+    {
+        if (!can_queue_behavior || npc == null || !overtakenNPCs.ContainsValue(npc))
+        {
+            return;
+        }
+        string reinstatedName = overtakenNPCs.First(kvp => kvp.Value == npc).Key;
+        NPCAssignedAs.Add(npc, reinstatedName);
+        assignedNPCs[reinstatedName] = npc;
+        npcGOs.Add(npc);
+
     }
 
     public void IncrementInstance()
@@ -270,7 +278,6 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         return;
     }
 
-    // Not necessary right now
     public int CompareTo(BaseEvent other)
     {
         if (other == null) return 1;

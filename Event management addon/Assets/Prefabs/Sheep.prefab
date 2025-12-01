@@ -414,6 +414,8 @@ MonoBehaviour:
   eatRate: 0.2
   wanderSpeed: 2
   soundDuration: 4
+  wantsToCourt: 0
+  courtingEvent: {fileID: 0}
 --- !u!1 &8603580801432980563
 GameObject:
   m_ObjectHideFlags: 0
