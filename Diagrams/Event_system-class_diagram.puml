@@ -1,10 +1,9 @@
 'https://plantuml.com/class-diagram
 
-@startuml Design class diagram
+@startuml Event system class diagram
 
-!pragma ratio 0.50
+'!pragma teoz true'
 
-skinparam linetype ortho
 hide circle
 
 'Class definition
@@ -15,7 +14,10 @@ class GameWorld {
 
 class NPC {
     'Attributes:'
+    behaviorQueue
     'Methods:'
+    AddBehavior()
+    RemoveBehavior()
 }
 
 class Player {
@@ -25,9 +27,11 @@ class Player {
 
 class Event {
     'Attributes:'
-    start_predicate: Predicate
-    end_predicate: Predicate
-    denial_predicate: Predicate
+    priority
+    startPredicate
+    endPredicate
+    denialPredicate
+    assignedNPCs
     'Methods:'
     CreateRunning()
     GiveBehavior()
@@ -35,15 +39,16 @@ class Event {
 
 class EventManager {
     'Attributes:'
+    requestedEvents
+    selfRequestingEvents
+    handledNPCs
+    runningEvents
     'Methods:'
     EvaluateRequests()
     CullRunning()
     Request(EventRequest)
 }
 
-class RequestedEvents
-class SelfRequestingEvents
-' TODO: figure out a better name
 
 class Behavior {
     'Attributes:'
@@ -69,9 +74,19 @@ class GenericEvent {
 
 class SpawnerEvent {
     'Attributes:'
-    non-existent_npcs
+    nonExistentNpcs
     'Methods:'
     SpawnNPCs()
+}
+
+class GenericSpawnerEvent {
+    'Attributes:'
+    nonExistentNPCs
+    npcPredicate
+    'Methods:'
+    SpawnNPCs()
+    IsNPCValid(NPC)
+
 }
 
 interface Predicate {
@@ -84,28 +99,30 @@ GameWorld "1" *-- "0..*" Player
 GameWorld "1" *-- "0..*" NPC
 GameWorld "1" *-- "0..*" EventManager
 
-Event "1..*" o-- "3" Predicate
+Event "1..*" o-- "1" Predicate : startPredicate
+Event "1..*" o-- "1" Predicate : endPredicate
+Event "1..*" o-- "1" Predicate : denialPredicate
 
-RunningEvents *-- RunningEvent
-EventManager "0..*" *-- "1" RunningEvents
+EventManager "1" *-- "0..*" RunningEvent : runningEvents
 
-RequestedEvents *-- EventRequest
-EventManager "0..*" *-- "1" RequestedEvents
+EventManager "1" *-- "0..*" EventRequest : requestedEvents
+EventManager "1" *-- "0..*" EventRequest : selfRequesting\nEvents
 
-SelfRequestingEvents *-- Event
-EventManager "0..*" *-- "1" SelfRequestingEvents
+EventManager "1" o-- "0..*" NPC : handledNPCs
 
 Event --|> GenericEvent
 Event --|> SpawnerEvent
+Event --|> GenericSpawnerEvent
 
-Event ..> "create" RunningEvent
+Event ..> RunningEvent: <<create>> 
 
-EventRequest ..> "create" Event
+EventRequest ..> Event: <<create>> 
 
-NPC ..> "create" EventRequest
-EventManager ..> "create" EventRequest
+NPC ..> EventRequest : <<create>>
 
-NPC o-- Behavior
-Event o-- Behavior
+NPC "1" *-- "1..*" Behavior : behaviorQueue
+Event "0..*" o-- "0..*" Behavior : newBehaviors
+
+Event "0..1" o-- "0..*" NPC : assignedNPCs
 
 @enduml
