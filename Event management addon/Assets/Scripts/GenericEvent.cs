@@ -4,20 +4,19 @@ using UnityEngine;
 
 public class GenericEvent : BaseEvent
 {
-    [SerializeField]
-    private List<NPCPredicateScript> predicates = new List<NPCPredicateScript>();
+    [SerializeField] private List<NPCPredicateScript> predicates = new List<NPCPredicateScript>(); // only used for instantiation
     public Dictionary<string, NPCPredicateScript> npc_predicates { get; private set; } = new Dictionary<string, NPCPredicateScript>();
 
 
     void Start()
     {
-        base.StartLogic();
+        StartLogic();
         is_generic = true;
     }
 
     private void Awake()
     {
-        base.AwakeLogic();
+        AwakeLogic();
         for (int i = 0; i < npcNames.Count; i++)
         {
             npc_predicates.Add(npcNames[i], predicates[i]);
@@ -32,7 +31,6 @@ public class GenericEvent : BaseEvent
             Debug.Log("Assigning NPC " + assignee.name + " as " + assign_to + " in event " + this.name);
             assignedNPCs[assign_to] = assignee;
             NPCAssignedAs[assignee] = assign_to;
-            npcGOs[npcNames.IndexOf(assign_to)] = assignee; // for visibility in editor
         }
     }
 

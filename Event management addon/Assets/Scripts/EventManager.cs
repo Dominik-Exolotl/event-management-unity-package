@@ -6,9 +6,8 @@ using UnityEngine;
 public class EventManager : MonoBehaviour
 {
     [SerializeField]
-    private List<GameObject> handled_NPCsL = new List<GameObject>(); //NPCs
+    private List<GameObject> handled_NPCsL = new List<GameObject>(); //NPCs, gets instantly folded into the Dict version
     [SerializeField]
-    private List<GameObject> handled_NPCsR = new List<GameObject>(); //events
     private Dictionary<GameObject, GameObject> handled_NPCs_Dict = new Dictionary<GameObject, GameObject>();
     
 
@@ -40,7 +39,6 @@ public class EventManager : MonoBehaviour
         CheckSelfRequests();
         checkRequests();
         removeInvalidRunning();
-        // Debug.Log("Dict check: " + (handled_NPCs_Dict.Keys.SequenceEqual(handled_NPCsL) && handled_NPCs_Dict.Values.SequenceEqual(handled_NPCsR)));
     }
 
     // check if events should continue running (via end trigger)
@@ -62,11 +60,9 @@ public class EventManager : MonoBehaviour
                 Debug.Log(runningEvent.name + " has been ended");
                 foreach (GameObject npc in runningEvent.getAssignedAndOvertakenNPCs())
                 {
-                    
-                    if (handled_NPCsL.Contains(npc))
+                    if (handled_NPCs_Dict.ContainsKey(npc))
                     {
                         handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);
-                        handled_NPCsR[handled_NPCsL.IndexOf(npc)] = handled_NPCs_Dict[npc]; // yes, this is incredibly ugly now; TODO: fix this - create a SerializableDictionary wrapper
                     }
                 }
                 Destroy(running_events[i]);
@@ -149,8 +145,6 @@ public class EventManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("GOs to be asigned.");
-        newEvent.assignGOs();
 
         foreach (GameObject set_npc in newEvent.getAssignedNPCs())
         {
@@ -159,7 +153,6 @@ public class EventManager : MonoBehaviour
             {
                 handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().OvertakeNPC(set_npc);
             }
-            handled_NPCsR[handled_NPCsL.IndexOf(set_npc)] = newEventGO;
             handled_NPCs_Dict[set_npc] = newEventGO;
 
             Debug.Log("Copying the original of " + set_npc.name);
@@ -180,9 +173,9 @@ public class EventManager : MonoBehaviour
                 return false;
             }
 
-            generate_for.AssignNPC(npc_name, handled_NPCsL //TODO: dictionary
+            generate_for.AssignNPC(npc_name, handled_NPCs_Dict.Keys
                                                     .Where(npc => generate_for.npc_predicates[npc_name].Evaluate(npc))
-                                                    .Where(npc => isNPCValidPick(npc_name, npc, handled_NPCsR[handled_NPCsL.IndexOf(npc)], generate_for))
+                                                    .Where(npc => isNPCValidPick(npc_name, npc, handled_NPCs_Dict.GetValueOrDefault(npc), generate_for))
                                                     .FirstOrDefault());
 
             if (generate_for.assignedNPCs[npc_name] == null && generate_for.isNPCEssential(npc_name))
@@ -218,7 +211,6 @@ public class EventManager : MonoBehaviour
             foreach (GameObject npc in invalidEvent.getAssignedAndOvertakenNPCs())
             {
                 handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(invalidEvent);
-                handled_NPCsR[handled_NPCsL.IndexOf(npc)] = handled_NPCs_Dict[npc];
             }
             running_events.Remove(invalidEventGO);
             invalidEvent.DecrementInstance();
@@ -236,8 +228,6 @@ public class EventManager : MonoBehaviour
     public void StopHandling(GameObject npc)
     {
         if (npc == null) return;
-        handled_NPCsR.RemoveAt(handled_NPCsL.IndexOf(npc));
-        handled_NPCsL.Remove(npc);
         handled_NPCs_Dict.Remove(npc);
     }
 

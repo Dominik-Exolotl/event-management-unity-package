@@ -32,12 +32,6 @@ public class SpawnerEvent : BaseEvent
         for (int i = 0; i < unspawnedNPCs.Count; i++)
         {
             unspawnedNPCs[i].SetActive(true);
-            //Debug.Log(prefabedNPCNames[i] + " NPC to be spawned, old GO is: " + prefabs[i].name);
-            //GameObject npcGO = Instantiate(prefabs[i], prefabs[i].transform.position, prefabs[i].transform.rotation);
-            //newGOs.Add(npcGO);
-            //prefabs[i].SetActive(false);
-            //npcGOs.Add(npcGO);
-            //Debug.Log(prefabedNPCNames[i] + " NPC spawned, new GO is: " + npcGO.name);
         }
     }
 

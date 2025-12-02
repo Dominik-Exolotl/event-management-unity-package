@@ -24,19 +24,16 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     [SerializeField] private PredicateScript start_predicate;
 
     // Assign actuall NPC GOs to their string name within the event.
-    [SerializeField] protected List<string> npcNames;
-    [SerializeField] protected List<GameObject> npcGOs;
+    [SerializeField] protected List<string> npcNames; // only used for instantiation, 
+    [SerializeField] protected List<GameObject> npcGOs; // only used for instantiation
+    [SerializeField] private List<BehaviorGraphAgent> npcBehaviorTrees; // only used for instantiation
     public Dictionary<string, GameObject> assignedNPCs { get; protected set; } = new Dictionary<string, GameObject>();
-    // add like a List<string> overtakenNPCsNames for NPCs taken over by other events
-    protected Dictionary<GameObject, string> NPCAssignedAs = new Dictionary<GameObject, string>(); // This may be vehemently stupid
+    protected Dictionary<GameObject, string> NPCAssignedAs = new Dictionary<GameObject, string>();
+
+    private Dictionary<string, BehaviorGraphAgent> NPCBehavior = new Dictionary<string, BehaviorGraphAgent>();
     private Dictionary<string, GameObject> overtakenNPCs = new Dictionary<string, GameObject>();
 
-    [SerializeField] private List<BehaviorGraphAgent> npcBehaviorTrees;
-    private Dictionary<string, BehaviorGraphAgent> NPCBehavior = new Dictionary<string, BehaviorGraphAgent>();
-
     [SerializeField] private List<string> essentialNPCs = new List<string>(); // NPCs without whom the event should no longer keep running
-    //[SerializeField]
-    //private HashSet<string> nonEssentialNPCs = new HashSet<string>();
 
     public bool isNPCEssential(string name) {return essentialNPCs.Contains(name); }
     public bool isNPCEssential(GameObject npc) { return essentialNPCs.Contains(NPCAssignedAs[npc]); }
@@ -51,10 +48,21 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         for (int i = 0; i < npcNames.Count; i++) // here because dicts are not serializable
         {
             assignedNPCs.Add(npcNames[i], npcGOs[i]);
-            // NPCAssignedAs was here, but couldn't work on Spawner and Generic events
+            // NPCAssignedAs was here, but couldn't work on Generic events
             NPCBehavior.Add(npcNames[i], npcBehaviorTrees[i]);
+            if (npcGOs[i] == null && !is_generic) // has to be here for uninstantiated generic events
+            {
+                Debug.LogError("NPC " + npcNames[i] + " in event " + this.name + " doesn't have an assigned GameObject!");
+                continue;
+            }
+            else if (npcGOs[i] == null)
+            {
+                continue;
+            }
+            Debug.Log("Assigned " + npcGOs[i]);
+            NPCAssignedAs.Add(npcGOs[i], npcNames[i]);
+
         }
-        assignGOs();
 
     }
 
@@ -78,29 +86,11 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     {
         var allNPCs = new List<GameObject>(assignedNPCs.Values);
         allNPCs.AddRange(new List<GameObject>(overtakenNPCs.Values));
+        allNPCs.RemoveAll((GameObject npc) => npc == null);
         return allNPCs;
 
     }
 
-
-    public void assignGOs()
-    {
-        for (int i = 0; i < npcNames.Count; i++) 
-        {
-            if (NPCAssignedAs.ContainsKey(npcGOs[i])) continue;
-            if (npcGOs[i] == null && !is_generic) // has to be here for uninstantiated generic events
-            {
-                Debug.LogError("NPC " + npcNames[i] + " in event " + this.name + " doesn't have an assigned GameObject!");
-                continue;
-            }
-            else if (npcGOs[i] == null)
-            {
-                continue;
-            }
-            NPCAssignedAs.Add(npcGOs[i], npcNames[i]);
-
-        }
-    }
 
     public bool ShouldDeny()
     {
@@ -221,7 +211,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                 }
 
                 // Replaces the hidden NPCs in the original (request) version of a spawner event with ones actually used by this event
-                if (variable.Type == typeof(GameObject) && Request.npcGOs.Contains(variable.ObjectValue))
+                if (variable.Type == typeof(GameObject) && Request.assignedNPCs.ContainsValue((GameObject) variable.ObjectValue))
                 {
                     string newlySpawnedName = Request.NPCAssignedAs[(GameObject)variable.ObjectValue];
                     GameObject newlySpawned = assignedNPCs[newlySpawnedName];

@@ -184,6 +184,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338764]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -624,6 +628,164 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1619905356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &226487492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 226487494}
+  - component: {fileID: 226487493}
+  m_Layer: 0
+  m_Name: CourtingSheep2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &226487493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226487492}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: 6852954852170927373, guid: 81e847538c9be4f438e239984c17768e, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 25742392702009791
+  - rid: 25742392702009810
+  - rid: 25742392702009825
+  - rid: 25742393694487187
+  - rid: 25742393694487205
+  - rid: 25742393694487223
+  - rid: 25742393694487252
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 25742392702009791
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 226487492}
+    - rid: 25742392702009810
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10130437370850764589
+          m_Value1: 12063887394876953352
+        Name: Other-Name
+        m_Value: 
+    - rid: 25742392702009825
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 2555299273091360833
+          m_Value1: 4759346109779311760
+        Name: Other
+        m_Value: {fileID: 237909008}
+    - rid: 25742393694487187
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14984367327128370529
+          m_Value1: 9591008777713506525
+        Name: Player
+        m_Value: {fileID: 6958296608874840486}
+    - rid: 25742393694487205
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11625494168716601757
+          m_Value1: 2790881509830296708
+        Name: PlayerEvent
+        m_Value: {fileID: 343573169}
+    - rid: 25742393694487223
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 15765242174076083265
+          m_Value1: 1803705292538221757
+        Name: Herd
+        m_Value: {fileID: 712830319}
+    - rid: 25742393694487252
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9049889791201178674
+          m_Value1: 11991540596040465627
+        Name: CourtingEvent
+        m_Value: {fileID: 1785275373}
+--- !u!4 &226487494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226487492}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1785275375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &227751778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 227751780}
+  - component: {fileID: 227751779}
+  m_Layer: 0
+  m_Name: InstigatorSheepPredicate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &227751779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 227751778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1392e8fe96a7d354ba2478d3c10a50fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CourtingRequesterNPCPredScript
+--- !u!4 &227751780
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 227751778}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1785275375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &237909006
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -632,6 +794,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338765]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -953,6 +1119,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338766]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -1698,6 +1868,111 @@ Transform:
   m_Children: []
   m_Father: {fileID: 430246159}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &782942413
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 782942415}
+  - component: {fileID: 782942414}
+  m_Layer: 0
+  m_Name: CourtingSheep1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &782942414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782942413}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: 6852954852170927373, guid: 81e847538c9be4f438e239984c17768e, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 25742392702009790
+  - rid: 25742392702009811
+  - rid: 25742393694487196
+  - rid: 25742393694487214
+  - rid: 25742393694487232
+  - rid: 25742393694487253
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 25742392702009790
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 237909008}
+    - rid: 25742392702009811
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10130437370850764589
+          m_Value1: 12063887394876953352
+        Name: Other-Name
+        m_Value: other
+    - rid: 25742393694487196
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14984367327128370529
+          m_Value1: 9591008777713506525
+        Name: Player
+        m_Value: {fileID: 6958296608874840486}
+    - rid: 25742393694487214
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11625494168716601757
+          m_Value1: 2790881509830296708
+        Name: PlayerEvent
+        m_Value: {fileID: 343573169}
+    - rid: 25742393694487232
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 15765242174076083265
+          m_Value1: 1803705292538221757
+        Name: Herd
+        m_Value: {fileID: 712830319}
+    - rid: 25742393694487253
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9049889791201178674
+          m_Value1: 11991540596040465627
+        Name: CourtingEvent
+        m_Value: {fileID: 1785275373}
+--- !u!4 &782942415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782942413}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1785275375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &888421698
 GameObject:
   m_ObjectHideFlags: 0
@@ -2075,6 +2350,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338767]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -2406,6 +2685,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338768]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -2719,6 +3002,52 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2875283609567305745, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
   m_PrefabInstance: {fileID: 1160402638}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1232528747
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1232528749}
+  - component: {fileID: 1232528748}
+  m_Layer: 0
+  m_Name: OtherSheepPredicate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1232528748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232528747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f2ab4a6840cf234a85869cfcc62ef37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CourtingNPCPredScript
+  instigator: {fileID: 237909008}
+  maxDistance: 5
+--- !u!4 &1232528749
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232528747}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1785275375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1328736454
 GameObject:
   m_ObjectHideFlags: 0
@@ -2787,6 +3116,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1342776782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1342776784}
+  - component: {fileID: 1342776783}
+  m_Layer: 0
+  m_Name: TimedEndPredicate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1342776783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342776782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b41b798d934094e44a2853f0dcf5ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimedEndPredicate
+  maxTime: 10
+--- !u!4 &1342776784
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342776782}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1785275375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1521299795
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2795,6 +3169,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338769]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -3263,6 +3641,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338770]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -3803,6 +4185,82 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+--- !u!1 &1785275373
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1785275375}
+  - component: {fileID: 1785275374}
+  m_Layer: 0
+  m_Name: CourtingEvent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1785275374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785275373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50991a774616d1745aa2721c8e812630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GenericEvent
+  Request: {fileID: 0}
+  description: 
+  priority: 0
+  can_be_postponed: 0
+  can_queue_behavior: 1
+  is_generic: 1
+  is_spawner: 0
+  max_concurent: 1
+  instance_cnt: 0
+  denial_predicate: {fileID: 0}
+  end_predicate: {fileID: 1342776783}
+  start_predicate: {fileID: 0}
+  npcNames:
+  - self
+  - other
+  npcGOs:
+  - {fileID: 0}
+  - {fileID: 0}
+  npcBehaviorTrees:
+  - {fileID: 782942414}
+  - {fileID: 226487493}
+  essentialNPCs:
+  - self
+  - other
+  predicates:
+  - {fileID: 227751779}
+  - {fileID: 1232528748}
+--- !u!4 &1785275375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785275373}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.81879, y: 0.089999855, z: 5.17707}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1342776784}
+  - {fileID: 782942415}
+  - {fileID: 226487494}
+  - {fileID: 1232528749}
+  - {fileID: 227751780}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1827104405
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3839,6 +4297,16 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: 'managedReferences[556940060809494815]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: 'managedReferences[556940060809494817]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: managedReferences[25742191632581312].Name
       value: Player
       objectReference: {fileID: 0}
@@ -3851,8 +4319,16 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494815].Name
+      value: Herd
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494817].Name
+      value: CourtingEvent
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: managedReferences[25742191632581312].m_Value
@@ -3867,12 +4343,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6958296608874840486}
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494815].m_Value
+      value: 
+      objectReference: {fileID: 712830319}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494817].m_Value
+      value: 
+      objectReference: {fileID: 1785275373}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[1]'
-      value: 25742462700487368
+      value: 556940060809494815
       objectReference: {fileID: 0}
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[2]'
       value: 25742462700487369
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[3]'
+      value: 556940060809494817
       objectReference: {fileID: 0}
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: managedReferences[25742191632581312].GUID.m_Value0
@@ -3897,6 +4385,22 @@ PrefabInstance:
     - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: managedReferences[25742462700487369].GUID.m_Value1
       value: 970956642142730375
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494815].GUID.m_Value0
+      value: 13076224012615960093
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494815].GUID.m_Value1
+      value: 3414574159917073378
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494817].GUID.m_Value0
+      value: 13130374311002051684
+      objectReference: {fileID: 0}
+    - target: {fileID: 905674371790531602, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
+      propertyPath: managedReferences[556940060809494817].GUID.m_Value1
+      value: 9128514033948495059
       objectReference: {fileID: 0}
     - target: {fileID: 3069820841721683526, guid: d38c91b8f1c2cd84284029f75c71ae58, type: 3}
       propertyPath: priority
@@ -4259,6 +4763,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338771]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -4736,6 +5244,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 712830320}
     m_Modifications:
+    - target: {fileID: -2620946259744217024, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: courtingEvent
+      value: 
+      objectReference: {fileID: 1785275374}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'managedReferences[25742460085338772]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
@@ -5339,3 +5851,4 @@ SceneRoots:
   - {fileID: 1827104405}
   - {fileID: 1780720148}
   - {fileID: 430246159}
+  - {fileID: 1785275375}
