@@ -1,0 +1,159 @@
+@startuml Gemini-version_of_the_diagram
+
+' Style configuration
+skinparam classAttributeIconSize 0
+
+' --- Abstract/Base Classes ---
+
+abstract class MonoBehaviour {
+    ' Unity base class (omitted details for clarity)
+}
+
+abstract class PredicateScript {
+    + {abstract} Evaluate() : bool
+}
+
+abstract class NPCPredicateScript {
+    + {abstract} Evaluate(npc : GameObject) : bool
+}
+
+class BaseEvent {
+    + Prefab : GameObject
+    + Request : BaseEvent
+    - description : string
+    + priority : int
+    + can_be_postponed : bool
+    + can_queue_behavior : bool
+    + is_generic : bool
+    + is_spawner : bool
+    - max_concurent : int
+    + instance_cnt : int
+    # npcNames : List<string>
+    # npcGOs : List<GameObject>
+    - npcBehaviorTrees : List<BehaviorGraphAgent>
+    + assignedNPCs : Dictionary<string, GameObject>
+    # NPCAssignedAs : Dictionary<GameObject, string>
+    - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
+    - overtakenNPCs : Dictionary<string, GameObject>
+    - essentialNPCs : List<string>
+    
+    + isNPCEssential(name : string) : bool
+    + isNPCEssential(npc : GameObject) : bool
+    # StartLogic() : void
+    # AwakeLogic() : void
+    + getAssignedNPCs() : List<GameObject>
+    + getAssignedAndOvertakenNPCs() : List<GameObject>
+    + ShouldDeny() : bool
+    + ShouldStart() : bool
+    + ShouldEnd() : bool
+    + GiveBehavior() : bool
+    + OvertakeNPC(npc : GameObject) : void
+    + ReinstateNPC(npc : GameObject) : void
+    + IncrementInstance() : void
+    + DecrementInstance() : void
+    + CompareTo(other : BaseEvent) : int
+}
+
+' --- Event Implementations ---
+
+class GenericEvent {
+    - predicates : List<NPCPredicateScript>
+    + npc_predicates : Dictionary<string, NPCPredicateScript>
+    
+    + AssignNPC(assign_to : string, assignee : GameObject) : void
+}
+
+class SpawnerEvent {
+    + unspawnedNPCs : List<GameObject>
+    
+    # StartLogic() : void
+    + SpawnNPCs() : void
+}
+
+class GenericAndSpawnerEvent {
+    + unspawnedNPCs : List<GameObject>
+    + SpawnNPCs() : void
+}
+
+' --- Manager & Actors ---
+
+class NPCscript {
+    # blackboard : BlackboardReference
+    + eventManager : EventManager
+    - initialBehavior : BehaviorGraphAgent
+    - readEventCalls : List<BaseEvent>
+    - behaviorQueue : SortedList<BaseEvent, BehaviorGraphAgent>
+    
+    # StartLogic() : void
+    - giveSelfBehavior() : void
+    + RemoveBehavior(behaviorEvent : BaseEvent) : GameObject
+    + IsQueued(behaviorEvent : BaseEvent) : bool
+    + EnqueueBehavior(newBehavior : BehaviorGraphAgent, behaviorEvent : BaseEvent) : void
+    + setManager(func_caller : EventManager) : void
+}
+
+class EventManager {
+    - handled_NPCsL : List<GameObject>
+    - handled_NPCs_Dict : Dictionary<GameObject, GameObject>
+    - running_events : List<GameObject>
+    - invalid_events : List<GameObject>
+    - self_requested_events : List<BaseEvent>
+    - event_requests : List<BaseEvent>
+    
+    + Update() : void
+    - checkEndedRunning() : void
+    - CheckSelfRequests() : void
+    - checkRequests() : void
+    - InstantiateEvent(request : BaseEvent) : void
+    - pickNPCs(generate_for : GenericEvent) : bool
+    - isNPCValidPick(name : string, npc : GameObject, runningEventGO : GameObject, requestedEvent : BaseEvent) : bool
+    - removeInvalidRunning() : void
+    + StopHandling(npc : GameObject) : void
+    + Request(request : BaseEvent) : void
+}
+
+' --- Unity Behavior Actions ---
+
+class RequestEventAction {
+    + Self : BlackboardVariable<GameObject>
+    + EventRequest : BlackboardVariable<GameObject>
+    # OnStart() : Status
+}
+
+' --- Relationships ---
+
+' Inheritance
+BaseEvent --|> MonoBehaviour
+PredicateScript --|> MonoBehaviour
+NPCPredicateScript --|> MonoBehaviour
+NPCscript --|> MonoBehaviour
+EventManager --|> MonoBehaviour
+
+GenericEvent --|> BaseEvent
+SpawnerEvent --|> BaseEvent
+GenericAndSpawnerEvent --|> GenericEvent
+
+' Composition / Aggregation (Attributes)
+
+BaseEvent "1" o-- "0..1" PredicateScript : denial_predicate
+BaseEvent "1" o-- "0..1" PredicateScript : end_predicate
+BaseEvent "1" o-- "0..1" PredicateScript : start_predicate
+BaseEvent "1" o-- "0..1" BaseEvent : Request
+
+GenericEvent "1" o-- "0..*" NPCPredicateScript : predicates/npc_predicates
+
+NPCscript "1" o-- "0..1" EventManager : eventManager
+NPCscript "1" o-- "0..*" BaseEvent : behaviorQueue (Keys)
+
+EventManager "1" o-- "0..*" NPCscript : handled_NPCs (via GameObject)
+EventManager "1" o-- "0..*" BaseEvent : self_requested_events
+EventManager "1" o-- "0..*" BaseEvent : event_requests
+
+' Functional Dependencies
+EventManager ..> BaseEvent : <<instantiate>>
+EventManager ..> GenericAndSpawnerEvent : <<instantiate>>
+EventManager ..> SpawnerEvent : <<instantiate>>
+
+RequestEventAction ..> BaseEvent : requests (via EventManager)
+
+@enduml
