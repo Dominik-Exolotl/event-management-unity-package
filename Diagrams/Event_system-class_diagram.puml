@@ -134,9 +134,9 @@ Event "0..1" o-- "0..*" NPC : assignedNPCs
 
 NPC -[hidden]r-> Event
 Event -[hidden]r-> Behavior
-GameWorld -[hidden]l-> Player
-GameWorld -[hidden]l-> EventManager
+' GameWorld -[hidden]l-> EventManager
 ' Event -[hidden]r-> Behavior
 EventRequest -[hidden]l-> RunningEvent
+EventRequest -[hidden]r-> EventManager
 
 @enduml
