@@ -2,7 +2,7 @@
 
 @startuml Event system class diagram
 
-'!pragma teoz true'
+!pragma teoz true'
 
 hide circle
 
@@ -67,7 +67,7 @@ class EventRequest {
 
 class GenericEvent {
     'Attributes:'
-    npc_predicate
+    npcPredicate
     'Methods:'
     IsNPCValid(NPC)
 }
@@ -95,13 +95,17 @@ interface Predicate {
     Evaluate()
 }
 
+interface NPCPredicate {
+    'Attributes:'
+    'Methods:'
+    Evaluate(NPC)
+}
+
 GameWorld "1" *-- "0..*" Player
 GameWorld "1" *-- "0..*" NPC
 GameWorld "1" *-- "0..*" EventManager
 
-Event "1..*" o-- "1" Predicate : startPredicate
-Event "1..*" o-- "1" Predicate : endPredicate
-Event "1..*" o-- "1" Predicate : denialPredicate
+Event "1..*" o-- "3" Predicate : startPredicate,\nendPredicate,\ndenialPredicate
 
 EventManager "1" *-- "0..*" RunningEvent : runningEvents
 
@@ -114,6 +118,9 @@ Event --|> GenericEvent
 Event --|> SpawnerEvent
 Event --|> GenericSpawnerEvent
 
+GenericEvent "0..*" o-- "0..*" NPCPredicate
+GenericSpawnerEvent "0..*" o-- "0..*" NPCPredicate
+
 Event ..> RunningEvent: <<create>> 
 
 EventRequest ..> Event: <<create>> 
@@ -124,5 +131,12 @@ NPC "1" *-- "1..*" Behavior : behaviorQueue
 Event "0..*" o-- "0..*" Behavior : newBehaviors
 
 Event "0..1" o-- "0..*" NPC : assignedNPCs
+
+NPC -[hidden]r-> Event
+Event -[hidden]r-> Behavior
+GameWorld -[hidden]l-> Player
+GameWorld -[hidden]l-> EventManager
+' Event -[hidden]r-> Behavior
+EventRequest -[hidden]l-> RunningEvent
 
 @enduml
