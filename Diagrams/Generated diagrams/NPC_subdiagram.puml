@@ -1,0 +1,51 @@
+@startuml NPC subdiagram
+skinparam classAttributeIconSize 0
+' --- Classes ---
+package "NPC Entity" {
+    class "NPC (GameObject)" as NPCGO <<Container>> {
+    }
+
+    class "NPCScript" as NPCS {
+        + eventManager : EventManager
+        - readEventCalls : List<BaseEvent>
+        - behaviorQueue : SortedList<BaseEvent, BehaviorGraphAgent>
+        + EnqueueBehavior(...)
+    }
+
+    class "BehaviorGraphAgent" as BGA <<Unity Component>> {
+    }
+
+    class "RequestEventAction" as REA {
+        + Self : BlackboardVariable<GameObject>
+        + EventRequest : BlackboardVariable<GameObject>
+        # OnStart() : Status
+    }
+}
+
+abstract class MonoBehaviour
+abstract class "Action" as UAction <<Unity.Behavior>>
+
+class "EventManager" as EM
+class "BaseEvent" as BE
+
+' --- Relationships ---
+
+' Inheritance
+NPCS --|> MonoBehaviour
+REA --|> UAction
+
+' Composition
+NPCGO "1" *-- "1" NPCS : <<component>>
+NPCGO "1" *-- "1" BGA : <<component>>
+BGA "1" *-- "0..*" REA : contains node
+
+' Outgoing References
+NPCS "1" o-- "1" EM : eventManager
+NPCS "1" o-- "0..*" BE : behaviorQueue (Keys)
+NPCS "1" o-- "0..*" BGA : behaviorQueue (Values)
+
+' Action Dependencies
+REA ..> NPCS : accesses (via GetComponent)
+REA ..> BE : <<requests>> (via Manager)
+
+@enduml

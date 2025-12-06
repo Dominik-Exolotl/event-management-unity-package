@@ -1,0 +1,81 @@
+@startuml BaseEvent subdiagram
+skinparam classAttributeIconSize 0
+
+class "BaseEvent" as BE {
+    + Prefab : GameObject
+    + Request : BaseEvent
+    - description : string
+    + priority : int
+    + canBePostponed : bool
+    + canQueueBehavior : bool
+    + isGeneric : bool
+    + isSpawner : bool
+    - maxConcurent : int
+    + instanceCnt : int
+    # npcNames : List<string>
+    # npcGOs : List<GameObject>
+    - npcBehaviorTrees : List<BehaviorGraphAgent>
+    + assignedNPCs : Dictionary<string, GameObject>
+    # NPCAssignedAs : Dictionary<GameObject, string>
+    - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
+    - overtakenNPCs : Dictionary<string, GameObject>
+    - essentialNPCs : List<string>
+    
+    + isNPCEssential(name : string) : bool
+    + isNPCEssential(npc : GameObject) : bool
+    # StartLogic() : void
+    # AwakeLogic() : void
+    + getAssignedNPCs() : List<GameObject>
+    + getAssignedAndOvertakenNPCs() : List<GameObject>
+    + ShouldDeny() : bool
+    + ShouldStart() : bool
+    + ShouldEnd() : bool
+    + GiveBehavior() : bool
+    + OvertakeNPC(npc : GameObject) : void
+    + ReinstateNPC(npc : GameObject) : void
+    + IncrementInstance() : void
+    + DecrementInstance() : void
+    + CompareTo(other : BaseEvent) : int
+}
+
+abstract class "PredicateScript" as PS {
+    + {abstract} Evaluate() : bool
+}
+
+class "GenericEvent" as GE
+class "SpawnerEvent" as SE
+class "NPC (GameObject)" as NPCGO
+class "EventManager" as EM 
+class "NPCScript" as NPCS
+class "RequestEventAction" as REA
+class "BehaviorGraphAgent" as BGA
+
+' --- Relationships ---
+
+' Inheritance
+BE --|> MonoBehaviour
+
+GE --|> BE
+SE --|> BE
+
+' Composition / Aggregation (Attributes)
+
+BE      "1" o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
+BE      "1" o-- "0..1" BE       : Request
+BE      "1" o-- "0..*" NPCGO   : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
+BE      "1" o-- "0..*" NPCGO   : overtakenNPCs
+BE      "1" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+
+NPCS    "1" o-- "0..*" BE       : behaviorQueue (Keys)
+
+EM      "1" o-- "0..*" BE       : selfRequestedEvents
+EM      "1" o-- "0..*" BE       : eventRequests
+
+NPCS    "1" o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
+
+' Functional Dependencies
+EM ..> BE : <<instantiate>>
+
+REA ..> BE : requests (via EventManager)
+
+@enduml

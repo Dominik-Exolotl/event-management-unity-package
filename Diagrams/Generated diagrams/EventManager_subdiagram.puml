@@ -1,0 +1,55 @@
+@startuml EventManager subdiagram
+skinparam classAttributeIconSize 0
+
+class "EventManager" as EM {
+    - handledNPCsL : List<GameObject>
+    - handledNPCsDict : Dictionary<GameObject, GameObject>
+    - runningEvents : List<GameObject>
+    - invalidEvents : List<GameObject>
+    - selfRequestedEvents : List<BaseEvent>
+    - eventRequests : List<BaseEvent>
+    + Update() : void
+    - checkEndedRunning() : void
+    - CheckSelfRequests() : void
+    - checkRequests() : void
+    - InstantiateEvent(request : BaseEvent) : void
+    - pickNPCs(generateFor : GenericEvent) : bool
+    - isNPCValidPick(name : string, npc : GameObject, runningEventGO : GameObject, requestedEvent : BaseEvent) : bool
+    - removeInvalidRunning() : void
+    + StopHandling(npc : GameObject) : void
+    + Request(request : BaseEvent) : void
+}
+
+class "NPCScript" as NPCS {
+    ' Included for relationship context
+}
+
+class "BaseEvent" as BE {
+    ' Included for relationship context
+}
+
+' Concrete events included for Instantiation context
+class "GenericEvent" as GE
+class "SpawnerEvent" as SE
+class "GenericSpawnerEvent" as GSE
+
+' --- Relationships ---
+
+' Inheritance
+EM --|> MonoBehaviour
+
+' Composition / Aggregation (Attributes)
+
+NPCS    "1" o-- "0..1" EM       : eventManager
+
+EM      "1" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
+EM      "1" o-- "0..*" BE       : selfRequestedEvents
+EM      "1" o-- "0..*" BE       : eventRequests
+
+' Functional Dependencies
+EM ..> BE : <<instantiate>>
+EM ..> GSE : <<instantiate>>
+EM ..> SE : <<instantiate>>
+EM ..> GE : <<instantiate>>
+
+@enduml

@@ -1,4 +1,4 @@
-@startuml Gemini-version_of_the_diagram
+@startuml Event Management Package class diagram
 
 ' Style configuration
 skinparam classAttributeIconSize 0
@@ -9,25 +9,33 @@ abstract class MonoBehaviour {
     ' Unity base class (omitted details for clarity)
 }
 
-abstract class PredicateScript {
+abstract class "PredicateScript" as PS {
     + {abstract} Evaluate() : bool
 }
 
-abstract class NPCPredicateScript {
+abstract class "NPCPredicateScript" as NPCPS {
     + {abstract} Evaluate(npc : GameObject) : bool
 }
 
-class BaseEvent {
+class "NPC (GameObject)" as NPCGO <<Design Entity>> {
+    ' This represents the Unity GameObject
+}
+
+class "BehaviorGraphAgent" as BGA <<Unity Component>> {
+    ' From Unity.Behavior
+}
+
+class "BaseEvent" as BE {
     + Prefab : GameObject
     + Request : BaseEvent
     - description : string
     + priority : int
-    + can_be_postponed : bool
-    + can_queue_behavior : bool
-    + is_generic : bool
-    + is_spawner : bool
-    - max_concurent : int
-    + instance_cnt : int
+    + canBePostponed : bool
+    + canQueueBehavior : bool
+    + isGeneric : bool
+    + isSpawner : bool
+    - maxConcurent : int
+    + instanceCnt : int
     # npcNames : List<string>
     # npcGOs : List<GameObject>
     - npcBehaviorTrees : List<BehaviorGraphAgent>
@@ -56,28 +64,28 @@ class BaseEvent {
 
 ' --- Event Implementations ---
 
-class GenericEvent {
+class "GenericEvent" as GE {
     - predicates : List<NPCPredicateScript>
-    + npc_predicates : Dictionary<string, NPCPredicateScript>
+    + npcPredicates : Dictionary<string, NPCPredicateScript>
     
-    + AssignNPC(assign_to : string, assignee : GameObject) : void
+    + AssignNPC(assignTo : string, assignee : GameObject) : void
 }
 
-class SpawnerEvent {
+class "SpawnerEvent" as SE {
     + unspawnedNPCs : List<GameObject>
     
     # StartLogic() : void
     + SpawnNPCs() : void
 }
 
-class GenericAndSpawnerEvent {
+class "GenericSpawnerEvent" as GSE {
     + unspawnedNPCs : List<GameObject>
     + SpawnNPCs() : void
 }
 
 ' --- Manager & Actors ---
 
-class NPCscript {
+class "NPCScript" as NPCS {
     # blackboard : BlackboardReference
     + eventManager : EventManager
     - initialBehavior : BehaviorGraphAgent
@@ -89,23 +97,23 @@ class NPCscript {
     + RemoveBehavior(behaviorEvent : BaseEvent) : GameObject
     + IsQueued(behaviorEvent : BaseEvent) : bool
     + EnqueueBehavior(newBehavior : BehaviorGraphAgent, behaviorEvent : BaseEvent) : void
-    + setManager(func_caller : EventManager) : void
+    + setManager(funcCaller : EventManager) : void
 }
 
-class EventManager {
-    - handled_NPCsL : List<GameObject>
-    - handled_NPCs_Dict : Dictionary<GameObject, GameObject>
-    - running_events : List<GameObject>
-    - invalid_events : List<GameObject>
-    - self_requested_events : List<BaseEvent>
-    - event_requests : List<BaseEvent>
+class "EventManager" as EM {
+    - handledNPCsL : List<GameObject>
+    - handledNPCsDict : Dictionary<GameObject, GameObject>
+    - runningEvents : List<GameObject>
+    - invalidEvents : List<GameObject>
+    - selfRequestedEvents : List<BaseEvent>
+    - eventRequests : List<BaseEvent>
     
     + Update() : void
     - checkEndedRunning() : void
     - CheckSelfRequests() : void
     - checkRequests() : void
     - InstantiateEvent(request : BaseEvent) : void
-    - pickNPCs(generate_for : GenericEvent) : bool
+    - pickNPCs(generateFor : GenericEvent) : bool
     - isNPCValidPick(name : string, npc : GameObject, runningEventGO : GameObject, requestedEvent : BaseEvent) : bool
     - removeInvalidRunning() : void
     + StopHandling(npc : GameObject) : void
@@ -114,7 +122,7 @@ class EventManager {
 
 ' --- Unity Behavior Actions ---
 
-class RequestEventAction {
+class "RequestEventAction" as REA <<Action Node>> {
     + Self : BlackboardVariable<GameObject>
     + EventRequest : BlackboardVariable<GameObject>
     # OnStart() : Status
@@ -123,37 +131,56 @@ class RequestEventAction {
 ' --- Relationships ---
 
 ' Inheritance
-BaseEvent --|> MonoBehaviour
-PredicateScript --|> MonoBehaviour
-NPCPredicateScript --|> MonoBehaviour
-NPCscript --|> MonoBehaviour
-EventManager --|> MonoBehaviour
+BE --|> MonoBehaviour
+PS --|> MonoBehaviour
+NPCPS --|> MonoBehaviour
+NPCS --|> MonoBehaviour
+EM --|> MonoBehaviour
 
-GenericEvent --|> BaseEvent
-SpawnerEvent --|> BaseEvent
-GenericAndSpawnerEvent --|> GenericEvent
+GE --|> BE
+SE --|> BE
+GSE --|> GE
 
 ' Composition / Aggregation (Attributes)
 
-BaseEvent "1" o-- "0..1" PredicateScript : denial_predicate
-BaseEvent "1" o-- "0..1" PredicateScript : end_predicate
-BaseEvent "1" o-- "0..1" PredicateScript : start_predicate
-BaseEvent "1" o-- "0..1" BaseEvent : Request
+BE      "1" o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
+BE      "1" o-- "0..1" BE       : Request
+BE      "1" o-- "0..*" NPCGO   : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
+BE      "1" o-- "0..*" NPCGO   : overtakenNPCs
+BE      "1" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
 
-GenericEvent "1" o-- "0..*" NPCPredicateScript : predicates/npc_predicates
+GE      "1" o-- "0..*" NPCPS    : predicates\n->npcPredicates
 
-NPCscript "1" o-- "0..1" EventManager : eventManager
-NPCscript "1" o-- "0..*" BaseEvent : behaviorQueue (Keys)
+NPCS    "1" o-- "0..1" EM       : eventManager
+NPCS    "1" o-- "0..*" BE       : behaviorQueue (Keys)
 
-EventManager "1" o-- "0..*" NPCscript : handled_NPCs (via GameObject)
-EventManager "1" o-- "0..*" BaseEvent : self_requested_events
-EventManager "1" o-- "0..*" BaseEvent : event_requests
+EM      "1" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
+EM      "1" o-- "0..*" BE       : selfRequestedEvents
+EM      "1" o-- "0..*" BE       : eventRequests
+
+SE      "1" o-- "0..*" NPCGO   : unspawnedNPCs
+GSE     "1" o-- "0..*" NPCGO   : unspawnedNPCs
+
+' Composition: The GameObject holds these components
+NPCGO  "1" *-- "1" NPCS        : component
+NPCGO  "1" *-- "1" BGA         : component
+
+NPCS    "1" o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
+NPCS    "1" o-- "0..*" BGA      : behaviorQueue (Values)
+
+' The Graph contains the nodes
+BGA     "1" *-- "0..*" REA      : contains
+
 
 ' Functional Dependencies
-EventManager ..> BaseEvent : <<instantiate>>
-EventManager ..> GenericAndSpawnerEvent : <<instantiate>>
-EventManager ..> SpawnerEvent : <<instantiate>>
+EM ..> BE : <<instantiate>>
+EM ..> GSE : <<instantiate>>
+EM ..> SE : <<instantiate>>
 
-RequestEventAction ..> BaseEvent : requests (via EventManager)
+REA ..> BE : requests (via EventManager)
+
+SE ..> NPCGO : enabled(true)
+GSE ..> NPCGO : enabled(true)
+
 
 @enduml

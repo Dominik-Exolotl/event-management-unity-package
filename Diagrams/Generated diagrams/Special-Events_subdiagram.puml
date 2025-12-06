@@ -1,0 +1,46 @@
+@startuml Special events subdiagram
+skinparam classAttributeIconSize 0
+
+' --- Classes ---
+class "BaseEvent" as BE
+
+class "GenericEvent" as GE {
+    - predicates : List<NPCPredicateScript>
+    + AssignNPC(assignTo : string, assignee : GameObject) : void
+}
+
+class "SpawnerEvent" as SE {
+    + unspawnedNPCs : List<GameObject>
+    + SpawnNPCs() : void
+}
+
+class "GenericAndSpawnerEvent" as GSE {
+    + unspawnedNPCs : List<GameObject>
+    + SpawnNPCs() : void
+}
+
+abstract class "NPCPredicateScript" as NPS {
+    + {abstract} Evaluate(npc : GameObject) : bool
+}
+
+abstract class MonoBehaviour
+class "NPC (GameObject)" as NPCGO
+
+' --- Relationships ---
+
+' Inheritance
+GE --|> BE
+SE --|> BE
+GSE --|> GE
+NPS --|> MonoBehaviour
+
+' Generic Event Logic
+GE "1" o-- "0..*" NPS : predicates
+NPS ..> NPCGO : Evaluate(npc)
+GE ..> NPCGO : AssignNPC(assignee)
+
+' Spawner Logic
+SE "1" o-- "0..*" NPCGO : unspawnedNPCs
+GSE "1" o-- "0..*" NPCGO : unspawnedNPCs
+
+@enduml
