@@ -122,6 +122,7 @@ public class EventManager : MonoBehaviour
         running_events.Add(newEventGO);
         BaseEvent newEvent = newEventGO.GetComponent<BaseEvent>();
         newEvent.Request = request;
+        newEvent.SetID();
         Debug.Log("Event " + request.name + " generic status: " + request.is_generic + " spawner status: " + request.is_spawner);
         bool genericFound = true;
         if (request.is_generic && request.is_spawner)
@@ -193,9 +194,9 @@ public class EventManager : MonoBehaviour
         if (runningEventGO == null) return true;
         if (requestedEvent.getAssignedNPCs().Contains(npc)) return false; // npc already picked for this event
         BaseEvent runningEvent = runningEventGO.GetComponent<BaseEvent>();
-        if (runningEvent.isNPCEssential(name) && !requestedEvent.isNPCEssential(npc)) return false;
-        if (!runningEvent.isNPCEssential(name) && requestedEvent.isNPCEssential(npc)) return true;
-        if (runningEvent.isNPCEssential(name) && runningEvent.priority < requestedEvent.priority)
+        if (runningEvent.isNPCEssential(npc) && !requestedEvent.isNPCEssential(name)) return false;
+        if (!runningEvent.isNPCEssential(npc) && requestedEvent.isNPCEssential(name)) return true;
+        if (runningEvent.isNPCEssential(npc) && runningEvent.priority < requestedEvent.priority)
         {
             invalid_events.Add(runningEventGO);
             npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);

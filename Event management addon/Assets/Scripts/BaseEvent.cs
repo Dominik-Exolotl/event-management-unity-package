@@ -18,6 +18,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     public bool is_spawner = false;
     [SerializeField] private int max_concurent = 1;
     public int instance_cnt = 0;
+    private int instance_id;
 
     [SerializeField] private PredicateScript denial_predicate;
     [SerializeField] private PredicateScript end_predicate;
@@ -36,7 +37,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     [SerializeField] private List<string> essentialNPCs = new List<string>(); // NPCs without whom the event should no longer keep running
 
     public bool isNPCEssential(string name) {return essentialNPCs.Contains(name); }
-    public bool isNPCEssential(GameObject npc) { return essentialNPCs.Contains(NPCAssignedAs[npc]); }
+    public bool isNPCEssential(GameObject npc) { return essentialNPCs.Contains(NPCAssignedAs.GetValueOrDefault(npc)); }
 
     protected void StartLogic()
     {
@@ -74,6 +75,11 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     void Start()
     {
         StartLogic();
+    }
+
+    public void SetID()
+    {
+        this.instance_id = instance_cnt;
     }
 
     public List<GameObject> getAssignedNPCs()
@@ -273,6 +279,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         if (other == null) return 1;
         if (priority != other.priority) return priority - other.priority;
         if (essentialNPCs.Count != other.essentialNPCs.Count) return other.essentialNPCs.Count - essentialNPCs.Count;
+        if (instance_id != other.instance_id) return other.instance_id - instance_id;
         return name.CompareTo(other.name);
     }
 
