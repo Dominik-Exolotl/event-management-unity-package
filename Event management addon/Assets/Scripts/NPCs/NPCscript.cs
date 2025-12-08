@@ -96,6 +96,7 @@ public class NPCscript : MonoBehaviour
 
     public void EnqueueBehavior(BehaviorGraphAgent newBehavior, BaseEvent behaviorEvent)
     {
+        Debug.Log(newBehavior.name + " is being queued in " + this.name);
         if (behaviorQueue.Count <= 0)
         {
             behaviorQueue.Add(behaviorEvent, newBehavior);
@@ -103,6 +104,7 @@ public class NPCscript : MonoBehaviour
             readEventCalls = behaviorQueue.Keys.ToList();
             return;
         }
+        Debug.Log(newBehavior.name + " with priority " + behaviorEvent.priority + " being queued into " + this.name + " while " + behaviorQueue[behaviorQueue.Keys[^1]].name + " is currently at top of queue with priority " + behaviorQueue.Keys[^1].priority);
 
         if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) > 0 && !behaviorEvent.can_queue_behavior)
         {

@@ -123,7 +123,6 @@ public class EventManager : MonoBehaviour
         BaseEvent newEvent = newEventGO.GetComponent<BaseEvent>();
         newEvent.Request = request;
         newEvent.SetID();
-        Debug.Log("Event " + request.name + " generic status: " + request.is_generic + " spawner status: " + request.is_spawner);
         bool genericFound = true;
         if (request.is_generic && request.is_spawner)
         {
@@ -140,7 +139,7 @@ public class EventManager : MonoBehaviour
 
         if (!genericFound)
         {
-            Debug.Log("Starting event " + request.name + " failed!");
+            Debug.Log("Starting event " + request.name + " failed - no NPC could've been found for a generic slot!");
             running_events.Remove(newEventGO);
             Destroy(newEventGO);
             return;
@@ -150,13 +149,16 @@ public class EventManager : MonoBehaviour
         foreach (GameObject set_npc in newEvent.getAssignedNPCs())
         {
             if (!handled_NPCs_Dict.ContainsKey(set_npc)) continue;
+            if (handled_NPCs_Dict[set_npc] != null && handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().CompareTo(newEvent) >= 0)
+            {
+                continue;
+            }
             if (handled_NPCs_Dict[set_npc] != null)
             {
                 handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().OvertakeNPC(set_npc);
             }
             handled_NPCs_Dict[set_npc] = newEventGO;
 
-            Debug.Log("Copying the original of " + set_npc.name);
 
         }
         newEvent.GiveBehavior();

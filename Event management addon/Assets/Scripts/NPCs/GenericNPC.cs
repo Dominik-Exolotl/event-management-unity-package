@@ -17,11 +17,6 @@ public class GenericNPC : NPCscript
         Debug.Log(blackboard.ToString());
         BlackboardVariable<float> hungerBlackboard;
         blackboard.GetVariable("hunger", out hungerBlackboard);
-        float hungerVal;
-        if (blackboard.GetVariableValue("hunger", out hungerVal))
-        {
-            Debug.Log(name + " is this hungry: " + hungerVal + " (retrieved from printHunger())");
-        }
     }
 
     public float changeHunger(float val)
@@ -46,7 +41,7 @@ public class GenericNPC : NPCscript
         {
             return true;
         }
-        if (gameObject.name.Contains("Ram") || gameObject.name.Contains("Wolf")) Debug.Log(gameObject.name + "'s curent direction: " + (pos.x - curPos.x) + ":" + (pos.y - curPos.y));
+        // if (gameObject.name.Contains("Ram") || gameObject.name.Contains("Wolf")) Debug.Log(gameObject.name + "'s curent direction: " + (pos.x - curPos.x) + ":" + (pos.y - curPos.y));
         Vector3 direction = new Vector3(pos.x - curPos.x, 0, pos.y - curPos.y).normalized;
         transform.Translate(direction * wanderSpeed * Time.deltaTime);
         return false;

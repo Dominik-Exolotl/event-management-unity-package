@@ -13,11 +13,15 @@ public partial class AttackSheepsAction : Action
     private GameObject wolfObject;
     private Wolf wolfScript;
     private GameObject CurentTarget;
-    private int CurentTargetCtr = 0;
 
     private GameObject GetTarget()
     {
-        return wolfScript.sheepGOs[CurentTargetCtr];
+        wolfScript.sheepGOs.RemoveAll((GameObject sheep) => sheep == null);
+        if (wolfScript.sheepGOs.Count <= 0)
+        {
+            return null;
+        }
+        return wolfScript.sheepGOs[^1];
     }
 
     protected override Status OnStart()
@@ -34,14 +38,13 @@ public partial class AttackSheepsAction : Action
         if (CurentTarget == null)
         {
             wolfScript.decrementSheepInSight();
-            CurentTargetCtr++;
-            GetTarget();
-            if (CurentTargetCtr >= wolfScript.sheepGOs.Count || wolfScript.sheepInSight == 0)
+            CurentTarget = GetTarget();
+            if (wolfScript.sheepInSight == 0)
             {
                 return Status.Success;
             }
         }
-        return wolfScript.moveTo(new Vector2(CurentTarget.transform.position.x, CurentTarget.transform.position.z), 0.0f) ? Status.Success : Status.Running;
+        return CurentTarget == null || wolfScript.moveTo(new Vector2(CurentTarget.transform.position.x, CurentTarget.transform.position.z), 0.0f) ? Status.Success : Status.Running;
     }
 
     protected override void OnEnd()
