@@ -86,7 +86,7 @@ class "GenericSpawnerEvent" as GSE {
 ' --- Manager & Actors ---
 
 class "NPCScript" as NPCS {
-    '# blackboard : BlackboardReference'
+    - blackboard : BlackboardReference'
     + eventManager : EventManager
     - initialBehavior : BehaviorGraphAgent
     - readEventCalls : List<BaseEvent>
