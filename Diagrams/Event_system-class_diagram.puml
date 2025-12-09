@@ -1,0 +1,146 @@
+'https://plantuml.com/class-diagram
+
+@startuml Event system class diagram
+
+!pragma teoz true'
+
+hide circle
+
+'Class definition
+class GameWorld {
+    'Attributes:'
+    'Methods:'
+}
+
+class NPC {
+    'Attributes:'
+    behaviorQueue
+    'Methods:'
+    AddBehavior()
+    RemoveBehavior()
+}
+
+class Player {
+    'Attributes:'
+    'Methods:'
+}
+
+class Event {
+    'Attributes:'
+    priority
+    startPredicate
+    endPredicate
+    denialPredicate
+    assignedNPCs
+    'Methods:'
+    CreateRunning()
+    GiveBehavior()
+}
+
+class EventManager {
+    'Attributes:'
+    requestedEvents
+    selfRequestingEvents
+    handledNPCs
+    runningEvents
+    'Methods:'
+    EvaluateRequests()
+    CullRunning()
+    Request(EventRequest)
+}
+
+
+class Behavior {
+    'Attributes:'
+    'Methods:'
+}
+
+class RunningEvent {
+    'Attributes:'
+    'Methods:'
+}
+
+class EventRequest {
+    'Attributes:'
+    'Methods:'
+}
+
+class GenericEvent {
+    'Attributes:'
+    npcPredicate
+    'Methods:'
+    IsNPCValid(NPC)
+}
+
+class SpawnerEvent {
+    'Attributes:'
+    nonExistentNPCs
+    'Methods:'
+    SpawnNPCs()
+}
+
+class GenericSpawnerEvent {
+    'Attributes:'
+    nonExistentNPCs
+    npcPredicate
+    'Methods:'
+    SpawnNPCs()
+    IsNPCValid(NPC)
+
+}
+
+interface Predicate {
+    'Attributes:'
+    'Methods:'
+    Evaluate()
+}
+
+interface NPCPredicate {
+    'Attributes:'
+    'Methods:'
+    Evaluate(NPC)
+}
+
+GameWorld "1" *-- "0..*" Player
+GameWorld "1" *-- "0..*" NPC
+GameWorld "1" *-- "0..*" EventManager
+
+Event "1..*" o-- "3" Predicate : startPredicate,\nendPredicate,\ndenialPredicate
+
+EventManager "1" *-- "0..*" RunningEvent : runningEvents
+
+EventManager "1" *-- "0..*" EventRequest : requestedEvents,\nselfRequestingEvents
+
+EventManager "1" o-- "0..*" NPC : handledNPCs
+
+Event --|> GenericEvent
+Event --|> SpawnerEvent
+Event --|> GenericSpawnerEvent
+
+GenericEvent "0..*" o-- "0..*" NPCPredicate
+GenericSpawnerEvent "0..*" o-- "0..*" NPCPredicate
+
+Event ..> RunningEvent: <<create>> 
+
+EventRequest ..> Event: <<create>> 
+
+NPC ..> EventRequest : <<create>>
+
+NPC "1" *-- "1..*" Behavior : behaviorQueue
+Event "0..*" o-- "0..*" Behavior : newBehaviors
+
+Event "0..1" o-- "0..*" NPC : assignedNPCs
+
+NPC -[hidden]r-> Event
+Event -[hidden]r-> Behavior
+Behavior -[hidden]r-> NPC
+' GameWorld -[hidden]l-> EventManager
+' Event -[hidden]r-> Behavior
+EventRequest -[hidden]l-> RunningEvent
+EventRequest -[hidden]r-> EventManager
+NPCPredicate -[hidden]l-> GenericEvent
+NPCPredicate -[hidden]r-> GenericSpawnerEvent 
+SpawnerEvent -[hidden]r-> GenericEvent
+SpawnerEvent -[hidden]u-> Event
+
+@enduml
