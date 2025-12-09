@@ -18,7 +18,7 @@ package "NPC Entity" {
     class "RequestEventAction" as REA {
         + Self : BlackboardVariable<GameObject>
         + EventRequest : BlackboardVariable<GameObject>
-        # OnStart() : Status
+        - OnStart() : Status
     }
 }
 

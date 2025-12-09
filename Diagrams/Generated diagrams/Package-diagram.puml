@@ -36,19 +36,19 @@ class "BaseEvent" as BE {
     + isSpawner : bool
     - maxConcurent : int
     + instanceCnt : int
-    # npcNames : List<string>
-    # npcGOs : List<GameObject>
+    - npcNames : List<string>
+    - npcGOs : List<GameObject>
     - npcBehaviorTrees : List<BehaviorGraphAgent>
     + assignedNPCs : Dictionary<string, GameObject>
-    # NPCAssignedAs : Dictionary<GameObject, string>
+    - NPCAssignedAs : Dictionary<GameObject, string>
     - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
     - overtakenNPCs : Dictionary<string, GameObject>
     - essentialNPCs : List<string>
     
     + isNPCEssential(name : string) : bool
     + isNPCEssential(npc : GameObject) : bool
-    # StartLogic() : void
-    # AwakeLogic() : void
+    - StartLogic() : void
+    - AwakeLogic() : void
     + getAssignedNPCs() : List<GameObject>
     + getAssignedAndOvertakenNPCs() : List<GameObject>
     + ShouldDeny() : bool
@@ -74,7 +74,7 @@ class "GenericEvent" as GE {
 class "SpawnerEvent" as SE {
     + unspawnedNPCs : List<GameObject>
     
-    # StartLogic() : void
+    - StartLogic() : void
     + SpawnNPCs() : void
 }
 
@@ -86,13 +86,13 @@ class "GenericSpawnerEvent" as GSE {
 ' --- Manager & Actors ---
 
 class "NPCScript" as NPCS {
-    # blackboard : BlackboardReference
+    '# blackboard : BlackboardReference'
     + eventManager : EventManager
     - initialBehavior : BehaviorGraphAgent
     - readEventCalls : List<BaseEvent>
     - behaviorQueue : SortedList<BaseEvent, BehaviorGraphAgent>
     
-    # StartLogic() : void
+    - StartLogic() : void
     - giveSelfBehavior() : void
     + RemoveBehavior(behaviorEvent : BaseEvent) : GameObject
     + IsQueued(behaviorEvent : BaseEvent) : bool
@@ -125,7 +125,7 @@ class "EventManager" as EM {
 class "RequestEventAction" as REA <<Action Node>> {
     + Self : BlackboardVariable<GameObject>
     + EventRequest : BlackboardVariable<GameObject>
-    # OnStart() : Status
+    - OnStart() : Status
 }
 
 ' --- Relationships ---

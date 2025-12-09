@@ -12,19 +12,19 @@ class "BaseEvent" as BE {
     + isSpawner : bool
     - maxConcurent : int
     + instanceCnt : int
-    # npcNames : List<string>
-    # npcGOs : List<GameObject>
+    - npcNames : List<string>
+    - npcGOs : List<GameObject>
     - npcBehaviorTrees : List<BehaviorGraphAgent>
     + assignedNPCs : Dictionary<string, GameObject>
-    # NPCAssignedAs : Dictionary<GameObject, string>
+    - NPCAssignedAs : Dictionary<GameObject, string>
     - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
     - overtakenNPCs : Dictionary<string, GameObject>
     - essentialNPCs : List<string>
     
     + isNPCEssential(name : string) : bool
     + isNPCEssential(npc : GameObject) : bool
-    # StartLogic() : void
-    # AwakeLogic() : void
+    - StartLogic() : void
+    - AwakeLogic() : void
     + getAssignedNPCs() : List<GameObject>
     + getAssignedAndOvertakenNPCs() : List<GameObject>
     + ShouldDeny() : bool
