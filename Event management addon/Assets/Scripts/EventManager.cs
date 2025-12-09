@@ -161,6 +161,7 @@ public class EventManager : MonoBehaviour
 
 
         }
+        newEvent.EnableEffectScripts();
         newEvent.GiveBehavior();
 
     }
@@ -215,6 +216,7 @@ public class EventManager : MonoBehaviour
             {
                 handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(invalidEvent);
             }
+            invalidEvent.DisableEffectScripts();
             running_events.Remove(invalidEventGO);
             invalidEvent.DecrementInstance();
             Destroy(invalidEventGO);

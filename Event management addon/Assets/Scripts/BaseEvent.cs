@@ -36,12 +36,15 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     [SerializeField] private List<string> essentialNPCs = new List<string>(); // NPCs without whom the event should no longer keep running
 
+    [SerializeField] public List<MonoBehaviour> eventEffects = new List<MonoBehaviour>(); // script meant to start running on event instantiation 
+
     public bool isNPCEssential(string name) {return essentialNPCs.Contains(name); }
     public bool isNPCEssential(GameObject npc) { return essentialNPCs.Contains(NPCAssignedAs.GetValueOrDefault(npc)); }
 
     protected void StartLogic()
     {
         Prefab = gameObject;
+        DisableEffectScripts();
     }
 
     protected void AwakeLogic()
@@ -97,6 +100,21 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     }
 
+    public void EnableEffectScripts()
+    {
+        foreach (MonoBehaviour effectScript in eventEffects)
+        {
+            effectScript.enabled = true;
+        }
+    }
+
+    public void DisableEffectScripts()
+    {
+        foreach (MonoBehaviour effectScript in eventEffects)
+        {
+            effectScript.enabled = false;
+        }
+    }
 
     public bool ShouldDeny()
     {
