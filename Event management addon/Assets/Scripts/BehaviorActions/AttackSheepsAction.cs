@@ -3,7 +3,6 @@ using Unity.Behavior;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
-using Unity.VisualScripting;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "AttackSheeps", story: "[Self] attacks sheeps", category: "Action", id: "058ac6268438470fb9e39304ca6825b1")]

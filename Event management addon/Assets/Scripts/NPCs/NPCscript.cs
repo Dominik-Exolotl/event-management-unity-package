@@ -3,7 +3,6 @@ using System.Linq;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
-using Unity.VisualScripting;
 
 public class NPCscript : MonoBehaviour
 {
