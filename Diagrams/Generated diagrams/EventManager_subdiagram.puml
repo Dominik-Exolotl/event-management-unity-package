@@ -20,10 +20,6 @@ class "EventManager" as EM {
     + Request(request : BaseEvent) : void
 }
 
-class "NPCScript" as NPCS {
-    ' Included for relationship context
-}
-
 class "BaseEvent" as BE {
     ' Included for relationship context
 }
@@ -39,8 +35,6 @@ class "GenericSpawnerEvent" as GSE
 EM --|> MonoBehaviour
 
 ' Composition / Aggregation (Attributes)
-
-NPCS    "0..*" o-- "0..1" EM       : eventManager
 
 EM      "0..*" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
 EM      "0..*" o-- "0..*" BE       : selfRequestedEvents

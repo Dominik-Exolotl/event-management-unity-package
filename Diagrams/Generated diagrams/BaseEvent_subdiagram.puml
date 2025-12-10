@@ -40,9 +40,6 @@ abstract class "PredicateScript" as PS {
 class "GenericEvent" as GE
 class "SpawnerEvent" as SE
 class "NPC (GameObject)" as NPCGO
-class "EventManager" as EM 
-class "NPCScript" as NPCS
-class "RequestEventAction" as REA
 class "BehaviorGraphAgent" as BGA
 class "MonoBehaviour" as MB
 
@@ -62,17 +59,5 @@ BE      "0..*" o-- "0..*" NPCGO    : npcGOs,\n->assignedNPCs (Values),\n->NPCAss
 BE      "0..*" o-- "0..*" NPCGO    : overtakenNPCs
 BE      "0..*" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
 BE      "0..*" o-- "0..*" MB       : eventEffects
-
-NPCS    "0..*" o-- "0..*" BE       : behaviorQueue (Keys)
-
-EM      "0..*" o-- "0..*" BE       : selfRequestedEvents
-EM      "0..*" o-- "0..*" BE       : eventRequests
-
-NPCS    "0..*" o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
-
-' Functional Dependencies
-EM ..> BE : <<instantiate>>
-
-REA ..> BE : requests (via EventManager)
 
 @enduml
