@@ -8,8 +8,8 @@ public class RainEffect : MonoBehaviour
     void OnEnable()
     {
         Debug.Log("Yep, this got enabled");
-        originalColor = ground.GetComponent<Renderer>().material.color;
-        ground.GetComponent<Renderer>().material.color = Color.darkGreen;
+        originalColor = ground.GetComponent<Renderer>().materials[0].color;
+        ground.GetComponent<Renderer>().materials[0].color = Color.darkGreen;
     }
 
     // Update is called once per frame
