@@ -91,11 +91,9 @@ class "NPCScript" as NPCS {
     - readEventCalls : List<BaseEvent>
     - behaviorQueue : SortedList<BaseEvent, BehaviorGraphAgent>
     
-    - StartLogic() : void
     - giveSelfBehavior() : void
     + RemoveBehavior(behaviorEvent : BaseEvent) : GameObject
-    + IsQueued(behaviorEvent : BaseEvent) : bool
-    + EnqueueBehavior(newBehavior : BehaviorGraphAgent, behaviorEvent : BaseEvent) : void
+    + EnqueueBehavior(...) : void
 }
 
 class "EventManager" as EM {
