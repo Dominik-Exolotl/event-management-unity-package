@@ -39,7 +39,7 @@ MonoBehaviour:
   - rid: 556940218919551899
   - rid: 556940221076996428
   - rid: 556940221076996429
-  m_VersionTimestamp: 639008174174489679
+  m_VersionTimestamp: 639009641853814301
   m_DebugInfo: {fileID: -8438860032707992383}
   m_RuntimeGraph: {fileID: 6852954852170927373}
   AssetID:
@@ -608,7 +608,7 @@ MonoBehaviour:
       type: {class: ConditionModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
         ConditionType:
-          m_SerializableType: SecretEventCondition, Assembly-CSharp, Version=0.0.0.0,
+          m_SerializableType: SecretEventStartCondition, Assembly-CSharp, Version=0.0.0.0,
             Culture=neutral, PublicKeyToken=null
         ConditionTypeID:
           m_Value0: 9375407876560105761
@@ -1296,6 +1296,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 0
+            'bytes[1]': 0
+            'bytes[2]': 0
+            'bytes[3]': 0
+            'bytes[4]': 0
+            'bytes[5]': 0
+            'bytes[6]': 0
+            'bytes[7]': 0
+            'bytes[8]': 0
+            'bytes[9]': 0
+            'bytes[10]': 0
+            'bytes[11]': 0
+            'bytes[12]': 0
+            'bytes[13]': 0
+            'bytes[14]': 0
+            'bytes[15]': 0
           m_Value0: 0
           m_Value1: 0
         Name: 
@@ -1304,6 +1321,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 0
+            'bytes[1]': 0
+            'bytes[2]': 0
+            'bytes[3]': 0
+            'bytes[4]': 0
+            'bytes[5]': 0
+            'bytes[6]': 0
+            'bytes[7]': 0
+            'bytes[8]': 0
+            'bytes[9]': 0
+            'bytes[10]': 0
+            'bytes[11]': 0
+            'bytes[12]': 0
+            'bytes[13]': 0
+            'bytes[14]': 0
+            'bytes[15]': 0
           m_Value0: 0
           m_Value1: 0
         Name: 
@@ -1312,6 +1346,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 0
+            'bytes[1]': 0
+            'bytes[2]': 0
+            'bytes[3]': 0
+            'bytes[4]': 0
+            'bytes[5]': 0
+            'bytes[6]': 0
+            'bytes[7]': 0
+            'bytes[8]': 0
+            'bytes[9]': 0
+            'bytes[10]': 0
+            'bytes[11]': 0
+            'bytes[12]': 0
+            'bytes[13]': 0
+            'bytes[14]': 0
+            'bytes[15]': 0
           m_Value0: 0
           m_Value1: 0
         Name: 
@@ -1320,6 +1371,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 0
+            'bytes[1]': 0
+            'bytes[2]': 0
+            'bytes[3]': 0
+            'bytes[4]': 0
+            'bytes[5]': 0
+            'bytes[6]': 0
+            'bytes[7]': 0
+            'bytes[8]': 0
+            'bytes[9]': 0
+            'bytes[10]': 0
+            'bytes[11]': 0
+            'bytes[12]': 0
+            'bytes[13]': 0
+            'bytes[14]': 0
+            'bytes[15]': 0
           m_Value0: 0
           m_Value1: 0
         Name: 
@@ -1328,9 +1396,26 @@ MonoBehaviour:
       type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         AuthoringAssetID:
+          m_Hash128:
+            'bytes[0]': 129
+            'bytes[1]': 232
+            'bytes[2]': 71
+            'bytes[3]': 83
+            'bytes[4]': 140
+            'bytes[5]': 155
+            'bytes[6]': 228
+            'bytes[7]': 244
+            'bytes[8]': 56
+            'bytes[9]': 226
+            'bytes[10]': 57
+            'bytes[11]': 152
+            'bytes[12]': 76
+            'bytes[13]': 23
+            'bytes[14]': 118
+            'bytes[15]': 142
           m_Value0: 17646400266939394177
           m_Value1: 10265418018376507960
-        m_DebugInfo: {fileID: 0}
+        m_DebugInfo: {fileID: -8438860032707992383}
         BlackboardReference:
           rid: 556940221076996575
         BlackboardGroupReferences: []
@@ -1342,7 +1427,10 @@ MonoBehaviour:
           rid: 556940221076996577
         m_EndedNodes:
           rid: 556940221076996578
+        <IsEndingBranch>k__BackingField: 0
+        m_NodesChanged: 0
         m_VersionTimestamp: 639008174174489679
+        <GameObject>k__BackingField: {fileID: 0}
     - rid: 556940221076996575
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -1352,7 +1440,26 @@ MonoBehaviour:
     - rid: 556940221076996576
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 203
+            'bytes[1]': 199
+            'bytes[2]': 42
+            'bytes[3]': 40
+            'bytes[4]': 32
+            'bytes[5]': 119
+            'bytes[6]': 102
+            'bytes[7]': 7
+            'bytes[8]': 199
+            'bytes[9]': 78
+            'bytes[10]': 151
+            'bytes[11]': 136
+            'bytes[12]': 249
+            'bytes[13]': 58
+            'bytes[14]': 25
+            'bytes[15]': 174
           m_Value0: 533244585886533579
           m_Value1: 12545123080430112455
         Graph:
@@ -1363,12 +1470,21 @@ MonoBehaviour:
           rid: 556940221076996580
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
+        m_CurrentFrame: 0
+        m_FrameDelta: 0
     - rid: 556940221076996577
       type: {class: 'Stack`1[[Unity.Behavior.Node, Unity.Behavior]]', ns: System.Collections.Generic, asm: mscorlib}
-      data: 
+      data:
+        _size: 0
+        _version: 0
     - rid: 556940221076996578
       type: {class: 'HashSet`1[[Unity.Behavior.Node, Unity.Behavior]]', ns: System.Collections.Generic, asm: System.Core}
-      data: 
+      data:
+        _buckets: 
+        _count: 0
+        _lastIndex: 0
+        _freeList: -1
+        _version: 0
     - rid: 556940221076996579
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -1382,7 +1498,26 @@ MonoBehaviour:
     - rid: 556940221076996580
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 7
+            'bytes[1]': 73
+            'bytes[2]': 164
+            'bytes[3]': 94
+            'bytes[4]': 147
+            'bytes[5]': 80
+            'bytes[6]': 49
+            'bytes[7]': 248
+            'bytes[8]': 30
+            'bytes[9]': 86
+            'bytes[10]': 81
+            'bytes[11]': 165
+            'bytes[12]': 187
+            'bytes[13]': 141
+            'bytes[14]': 147
+            'bytes[15]': 163
           m_Value0: 17884164189143189767
           m_Value1: 11786920486830691870
         Graph:
@@ -1392,10 +1527,28 @@ MonoBehaviour:
         m_Children:
         - rid: 556940221076996587
         - rid: 556940221076996588
+        m_CurrentChild: 0
     - rid: 556940221076996581
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 1
+            'bytes[1]': 0
+            'bytes[2]': 0
+            'bytes[3]': 0
+            'bytes[4]': 0
+            'bytes[5]': 0
+            'bytes[6]': 0
+            'bytes[7]': 0
+            'bytes[8]': 0
+            'bytes[9]': 0
+            'bytes[10]': 0
+            'bytes[11]': 0
+            'bytes[12]': 0
+            'bytes[13]': 0
+            'bytes[14]': 0
+            'bytes[15]': 0
           m_Value0: 1
           m_Value1: 0
         Name: Self
@@ -1404,6 +1557,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 45
+            'bytes[1]': 231
+            'bytes[2]': 230
+            'bytes[3]': 140
+            'bytes[4]': 29
+            'bytes[5]': 139
+            'bytes[6]': 150
+            'bytes[7]': 140
+            'bytes[8]': 8
+            'bytes[9]': 19
+            'bytes[10]': 244
+            'bytes[11]': 29
+            'bytes[12]': 171
+            'bytes[13]': 137
+            'bytes[14]': 107
+            'bytes[15]': 167
           m_Value0: 10130437370850764589
           m_Value1: 12063887394876953352
         Name: Other-Name
@@ -1412,6 +1582,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 65
+            'bytes[1]': 168
+            'bytes[2]': 108
+            'bytes[3]': 123
+            'bytes[4]': 38
+            'bytes[5]': 63
+            'bytes[6]': 118
+            'bytes[7]': 35
+            'bytes[8]': 144
+            'bytes[9]': 124
+            'bytes[10]': 136
+            'bytes[11]': 28
+            'bytes[12]': 18
+            'bytes[13]': 152
+            'bytes[14]': 12
+            'bytes[15]': 66
           m_Value0: 2555299273091360833
           m_Value1: 4759346109779311760
         Name: Other
@@ -1420,6 +1607,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 120
+            'bytes[1]': 78
+            'bytes[2]': 15
+            'bytes[3]': 114
+            'bytes[4]': 140
+            'bytes[5]': 91
+            'bytes[6]': 114
+            'bytes[7]': 182
+            'bytes[8]': 248
+            'bytes[9]': 114
+            'bytes[10]': 242
+            'bytes[11]': 92
+            'bytes[12]': 33
+            'bytes[13]': 115
+            'bytes[14]': 210
+            'bytes[15]': 195
           m_Value0: 13146670921015053944
           m_Value1: 14110467169635693304
         Name: SecretEvent
@@ -1428,6 +1632,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 128
+            'bytes[1]': 150
+            'bytes[2]': 126
+            'bytes[3]': 22
+            'bytes[4]': 86
+            'bytes[5]': 109
+            'bytes[6]': 19
+            'bytes[7]': 176
+            'bytes[8]': 126
+            'bytes[9]': 220
+            'bytes[10]': 194
+            'bytes[11]': 60
+            'bytes[12]': 32
+            'bytes[13]': 235
+            'bytes[14]': 33
+            'bytes[15]': 145
           m_Value0: 12687604791744829056
           m_Value1: 10457898333421886590
         Name: Escapee
@@ -1436,6 +1657,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 223
+            'bytes[1]': 11
+            'bytes[2]': 79
+            'bytes[3]': 158
+            'bytes[4]': 27
+            'bytes[5]': 4
+            'bytes[6]': 122
+            'bytes[7]': 246
+            'bytes[8]': 38
+            'bytes[9]': 138
+            'bytes[10]': 15
+            'bytes[11]': 48
+            'bytes[12]': 90
+            'bytes[13]': 30
+            'bytes[14]': 79
+            'bytes[15]': 155
           m_Value0: 17760512597155580895
           m_Value1: 11191196971741186598
         Name: EscapeEvent
@@ -1443,7 +1681,26 @@ MonoBehaviour:
     - rid: 556940221076996587
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 151
+            'bytes[1]': 21
+            'bytes[2]': 23
+            'bytes[3]': 193
+            'bytes[4]': 110
+            'bytes[5]': 242
+            'bytes[6]': 193
+            'bytes[7]': 39
+            'bytes[8]': 129
+            'bytes[9]': 112
+            'bytes[10]': 193
+            'bytes[11]': 73
+            'bytes[12]': 224
+            'bytes[13]': 143
+            'bytes[14]': 30
+            'bytes[15]': 190
           m_Value0: 2864837395484186007
           m_Value1: 13699545309980487809
         Graph:
@@ -1453,10 +1710,30 @@ MonoBehaviour:
         m_Children:
         - rid: 556940221076996589
         - rid: 556940221076996590
+        m_CurrentChild: 0
     - rid: 556940221076996588
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 33
+            'bytes[1]': 32
+            'bytes[2]': 48
+            'bytes[3]': 109
+            'bytes[4]': 97
+            'bytes[5]': 223
+            'bytes[6]': 0
+            'bytes[7]': 241
+            'bytes[8]': 222
+            'bytes[9]': 7
+            'bytes[10]': 13
+            'bytes[11]': 81
+            'bytes[12]': 250
+            'bytes[13]': 127
+            'bytes[14]': 255
+            'bytes[15]': 153
           m_Value0: 17366125772677324833
           m_Value1: 11096728719942551518
         Graph:
@@ -1466,10 +1743,30 @@ MonoBehaviour:
         m_Children:
         - rid: 556940221076996591
         - rid: 556940221076996592
+        m_CurrentChild: 0
     - rid: 556940221076996589
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 132
+            'bytes[1]': 122
+            'bytes[2]': 218
+            'bytes[3]': 22
+            'bytes[4]': 16
+            'bytes[5]': 235
+            'bytes[6]': 218
+            'bytes[7]': 70
+            'bytes[8]': 215
+            'bytes[9]': 197
+            'bytes[10]': 132
+            'bytes[11]': 85
+            'bytes[12]': 145
+            'bytes[13]': 70
+            'bytes[14]': 224
+            'bytes[15]': 138
           m_Value0: 5105651581913299588
           m_Value1: 10007075962036209111
         Graph:
@@ -1479,10 +1776,30 @@ MonoBehaviour:
         m_Children:
         - rid: 556940221076996593
         - rid: 556940221076996594
+        m_CurrentChild: 0
     - rid: 556940221076996590
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 186
+            'bytes[1]': 8
+            'bytes[2]': 96
+            'bytes[3]': 132
+            'bytes[4]': 8
+            'bytes[5]': 81
+            'bytes[6]': 15
+            'bytes[7]': 191
+            'bytes[8]': 96
+            'bytes[9]': 90
+            'bytes[10]': 158
+            'bytes[11]': 66
+            'bytes[12]': 206
+            'bytes[13]': 202
+            'bytes[14]': 18
+            'bytes[15]': 149
           m_Value0: 13767311682917370042
           m_Value1: 10741871048461802080
         Graph:
@@ -1492,10 +1809,30 @@ MonoBehaviour:
         m_Children:
         - rid: 556940221076996595
         - rid: 556940221076996596
+        m_CurrentChild: 0
     - rid: 556940221076996591
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 234
+            'bytes[1]': 80
+            'bytes[2]': 126
+            'bytes[3]': 117
+            'bytes[4]': 252
+            'bytes[5]': 24
+            'bytes[6]': 71
+            'bytes[7]': 160
+            'bytes[8]': 115
+            'bytes[9]': 4
+            'bytes[10]': 15
+            'bytes[11]': 61
+            'bytes[12]': 227
+            'bytes[13]': 25
+            'bytes[14]': 97
+            'bytes[15]': 130
           m_Value0: 11549227241996964074
           m_Value1: 9394818761444230259
         Graph:
@@ -1505,10 +1842,30 @@ MonoBehaviour:
         m_Children:
         - rid: 556940221076996597
         - rid: 556940221076996598
+        m_CurrentChild: 0
     - rid: 556940221076996592
       type: {class: MoveToDestination, ns: , asm: Assembly-CSharp}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 147
+            'bytes[1]': 147
+            'bytes[2]': 211
+            'bytes[3]': 45
+            'bytes[4]': 139
+            'bytes[5]': 201
+            'bytes[6]': 74
+            'bytes[7]': 252
+            'bytes[8]': 219
+            'bytes[9]': 113
+            'bytes[10]': 220
+            'bytes[11]': 207
+            'bytes[12]': 101
+            'bytes[13]': 221
+            'bytes[14]': 103
+            'bytes[15]': 200
           m_Value0: 18179564445440906131
           m_Value1: 14440754159535550939
         Graph:
@@ -1524,7 +1881,26 @@ MonoBehaviour:
     - rid: 556940221076996593
       type: {class: ConditionalGuardAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 132
+            'bytes[1]': 122
+            'bytes[2]': 218
+            'bytes[3]': 22
+            'bytes[4]': 16
+            'bytes[5]': 235
+            'bytes[6]': 218
+            'bytes[7]': 70
+            'bytes[8]': 215
+            'bytes[9]': 197
+            'bytes[10]': 132
+            'bytes[11]': 85
+            'bytes[12]': 145
+            'bytes[13]': 70
+            'bytes[14]': 224
+            'bytes[15]': 138
           m_Value0: 5105651581913299588
           m_Value1: 10007075962036209111
         Graph:
@@ -1537,7 +1913,26 @@ MonoBehaviour:
     - rid: 556940221076996594
       type: {class: RequestEventAction, ns: , asm: Assembly-CSharp}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 75
+            'bytes[1]': 232
+            'bytes[2]': 45
+            'bytes[3]': 22
+            'bytes[4]': 46
+            'bytes[5]': 113
+            'bytes[6]': 215
+            'bytes[7]': 218
+            'bytes[8]': 90
+            'bytes[9]': 131
+            'bytes[10]': 75
+            'bytes[11]': 57
+            'bytes[12]': 216
+            'bytes[13]': 35
+            'bytes[14]': 179
+            'bytes[15]': 8
           m_Value0: 15769197063015622731
           m_Value1: 626884184715789146
         Graph:
@@ -1551,7 +1946,26 @@ MonoBehaviour:
     - rid: 556940221076996595
       type: {class: ConditionalGuardAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 186
+            'bytes[1]': 8
+            'bytes[2]': 96
+            'bytes[3]': 132
+            'bytes[4]': 8
+            'bytes[5]': 81
+            'bytes[6]': 15
+            'bytes[7]': 191
+            'bytes[8]': 96
+            'bytes[9]': 90
+            'bytes[10]': 158
+            'bytes[11]': 66
+            'bytes[12]': 206
+            'bytes[13]': 202
+            'bytes[14]': 18
+            'bytes[15]': 149
           m_Value0: 13767311682917370042
           m_Value1: 10741871048461802080
         Graph:
@@ -1564,7 +1978,26 @@ MonoBehaviour:
     - rid: 556940221076996596
       type: {class: RequestEventAction, ns: , asm: Assembly-CSharp}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 242
+            'bytes[1]': 122
+            'bytes[2]': 210
+            'bytes[3]': 94
+            'bytes[4]': 214
+            'bytes[5]': 253
+            'bytes[6]': 116
+            'bytes[7]': 198
+            'bytes[8]': 11
+            'bytes[9]': 186
+            'bytes[10]': 234
+            'bytes[11]': 86
+            'bytes[12]': 234
+            'bytes[13]': 221
+            'bytes[14]': 157
+            'bytes[15]': 117
           m_Value0: 14300333813963848434
           m_Value1: 8475174072331450891
         Graph:
@@ -1578,7 +2011,26 @@ MonoBehaviour:
     - rid: 556940221076996597
       type: {class: ConditionalGuardAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 234
+            'bytes[1]': 80
+            'bytes[2]': 126
+            'bytes[3]': 117
+            'bytes[4]': 252
+            'bytes[5]': 24
+            'bytes[6]': 71
+            'bytes[7]': 160
+            'bytes[8]': 115
+            'bytes[9]': 4
+            'bytes[10]': 15
+            'bytes[11]': 61
+            'bytes[12]': 227
+            'bytes[13]': 25
+            'bytes[14]': 97
+            'bytes[15]': 130
           m_Value0: 11549227241996964074
           m_Value1: 9394818761444230259
         Graph:
@@ -1591,7 +2043,26 @@ MonoBehaviour:
     - rid: 556940221076996598
       type: {class: BahAction, ns: , asm: Assembly-CSharp}
       data:
+        <CurrentStatus>k__BackingField: 0
+        <IsRunning>k__BackingField: 0
         ID:
+          m_Hash128:
+            'bytes[0]': 143
+            'bytes[1]': 91
+            'bytes[2]': 197
+            'bytes[3]': 191
+            'bytes[4]': 33
+            'bytes[5]': 61
+            'bytes[6]': 84
+            'bytes[7]': 121
+            'bytes[8]': 167
+            'bytes[9]': 184
+            'bytes[10]': 210
+            'bytes[11]': 241
+            'bytes[12]': 139
+            'bytes[13]': 41
+            'bytes[14]': 167
+            'bytes[15]': 121
           m_Value0: 8742679991793572751
           m_Value1: 8766020880734271655
         Graph:
@@ -1601,6 +2072,8 @@ MonoBehaviour:
         sheepObject:
           rid: 556940221076996581
         hunger: 0
+        sheep: {fileID: 0}
+        bahTimer: 0
     - rid: 556940221076996599
       type: {class: WantsToEscapeCondition, ns: , asm: Assembly-CSharp}
       data:
@@ -1630,6 +2103,23 @@ MonoBehaviour:
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
+          m_Hash128:
+            'bytes[0]': 0
+            'bytes[1]': 0
+            'bytes[2]': 0
+            'bytes[3]': 0
+            'bytes[4]': 0
+            'bytes[5]': 0
+            'bytes[6]': 0
+            'bytes[7]': 0
+            'bytes[8]': 0
+            'bytes[9]': 0
+            'bytes[10]': 0
+            'bytes[11]': 0
+            'bytes[12]': 0
+            'bytes[13]': 0
+            'bytes[14]': 0
+            'bytes[15]': 0
           m_Value0: 0
           m_Value1: 0
         Name: 
