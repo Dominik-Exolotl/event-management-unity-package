@@ -43,7 +43,6 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     protected void StartLogic()
     {
         Prefab = gameObject;
-        DisableEffectScripts();
     }
 
     protected void AwakeLogic()
@@ -67,6 +66,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
         }
 
+        DisableEffectScripts();
     }
 
     void Awake()

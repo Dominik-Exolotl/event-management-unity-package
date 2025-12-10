@@ -88,6 +88,7 @@ public class EventManager : MonoBehaviour
             // check if any event should be requested
             if (toRequest.ShouldStart())
             {
+                Debug.Log("Manager requested " + toRequest.name);
                 event_requests.Add(toRequest);
             }
         }
