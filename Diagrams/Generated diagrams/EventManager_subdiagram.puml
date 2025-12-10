@@ -40,11 +40,11 @@ EM --|> MonoBehaviour
 
 ' Composition / Aggregation (Attributes)
 
-NPCS    "1" o-- "0..1" EM       : eventManager
+NPCS    "0..*" o-- "0..1" EM       : eventManager
 
-EM      "1" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
-EM      "1" o-- "0..*" BE       : selfRequestedEvents
-EM      "1" o-- "0..*" BE       : eventRequests
+EM      "0..*" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
+EM      "0..*" o-- "0..*" BE       : selfRequestedEvents
+EM      "0..*" o-- "0..*" BE       : eventRequests
 
 ' Functional Dependencies
 EM ..> BE : <<instantiate>>

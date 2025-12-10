@@ -20,21 +20,16 @@ class "BaseEvent" as BE {
     - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
     - overtakenNPCs : Dictionary<string, GameObject>
     - essentialNPCs : List<string>
+    - eventEffects : List<MonoBehaviour>
     
-    + isNPCEssential(name : string) : bool
-    + isNPCEssential(npc : GameObject) : bool
     - StartLogic() : void
     - AwakeLogic() : void
-    + getAssignedNPCs() : List<GameObject>
-    + getAssignedAndOvertakenNPCs() : List<GameObject>
     + ShouldDeny() : bool
     + ShouldStart() : bool
     + ShouldEnd() : bool
     + GiveBehavior() : bool
     + OvertakeNPC(npc : GameObject) : void
     + ReinstateNPC(npc : GameObject) : void
-    + IncrementInstance() : void
-    + DecrementInstance() : void
     + CompareTo(other : BaseEvent) : int
 }
 
@@ -49,6 +44,7 @@ class "EventManager" as EM
 class "NPCScript" as NPCS
 class "RequestEventAction" as REA
 class "BehaviorGraphAgent" as BGA
+class "MonoBehaviour" as MB
 
 ' --- Relationships ---
 
@@ -60,18 +56,19 @@ SE --|> BE
 
 ' Composition / Aggregation (Attributes)
 
-BE      "1" o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
-BE      "1" o-- "0..1" BE       : Request
-BE      "1" o-- "0..*" NPCGO   : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
-BE      "1" o-- "0..*" NPCGO   : overtakenNPCs
-BE      "1" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+BE      "0..*" o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
+BE      "0..*" o-- "0..1" BE       : Request
+BE      "0..*" o-- "0..*" NPCGO    : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
+BE      "0..*" o-- "0..*" NPCGO    : overtakenNPCs
+BE      "0..*" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+BE      "0..*" o-- "0..*" MB       : eventEffects
 
-NPCS    "1" o-- "0..*" BE       : behaviorQueue (Keys)
+NPCS    "0..*" o-- "0..*" BE       : behaviorQueue (Keys)
 
-EM      "1" o-- "0..*" BE       : selfRequestedEvents
-EM      "1" o-- "0..*" BE       : eventRequests
+EM      "0..*" o-- "0..*" BE       : selfRequestedEvents
+EM      "0..*" o-- "0..*" BE       : eventRequests
 
-NPCS    "1" o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
+NPCS    "0..*" o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
 
 ' Functional Dependencies
 EM ..> BE : <<instantiate>>

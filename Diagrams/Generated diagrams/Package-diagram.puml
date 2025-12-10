@@ -5,7 +5,7 @@ skinparam classAttributeIconSize 0
 
 ' --- Abstract/Base Classes ---
 
-abstract class MonoBehaviour {
+abstract class "MonoBehaviour" as MB {
     ' Unity base class (omitted details for clarity)
 }
 
@@ -44,6 +44,7 @@ class "BaseEvent" as BE {
     - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
     - overtakenNPCs : Dictionary<string, GameObject>
     - essentialNPCs : List<string>
+    - eventEffects : List<MonoBehaviour>
     
     + isNPCEssential(name : string) : bool
     + isNPCEssential(npc : GameObject) : bool
@@ -57,8 +58,6 @@ class "BaseEvent" as BE {
     + GiveBehavior() : bool
     + OvertakeNPC(npc : GameObject) : void
     + ReinstateNPC(npc : GameObject) : void
-    + IncrementInstance() : void
-    + DecrementInstance() : void
     + CompareTo(other : BaseEvent) : int
 }
 
@@ -97,7 +96,6 @@ class "NPCScript" as NPCS {
     + RemoveBehavior(behaviorEvent : BaseEvent) : GameObject
     + IsQueued(behaviorEvent : BaseEvent) : bool
     + EnqueueBehavior(newBehavior : BehaviorGraphAgent, behaviorEvent : BaseEvent) : void
-    + setManager(funcCaller : EventManager) : void
 }
 
 class "EventManager" as EM {
@@ -131,11 +129,11 @@ class "RequestEventAction" as REA <<Action Node>> {
 ' --- Relationships ---
 
 ' Inheritance
-BE --|> MonoBehaviour
-PS --|> MonoBehaviour
-NPCPS --|> MonoBehaviour
-NPCS --|> MonoBehaviour
-EM --|> MonoBehaviour
+BE --|> MB
+PS --|> MB
+NPCPS --|> MB
+NPCS --|> MB
+EM --|> MB
 
 GE --|> BE
 SE --|> BE
@@ -143,30 +141,31 @@ GSE --|> GE
 
 ' Composition / Aggregation (Attributes)
 
-BE      "1" o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
-BE      "1" o-- "0..1" BE       : Request
-BE      "1" o-- "0..*" NPCGO   : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
-BE      "1" o-- "0..*" NPCGO   : overtakenNPCs
-BE      "1" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+BE      o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
+BE      o-- "0..1" BE       : Request
+BE      o-- "0..*" NPCGO   : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
+BE      o-- "0..*" NPCGO   : overtakenNPCs
+BE      o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+BE      o-- "0..*" MB      : eventEffects
 
-GE      "1" o-- "0..*" NPCPS    : predicates\n->npcPredicates
+GE      o-- "0..*" NPCPS    : predicates\n->npcPredicates
 
-NPCS    "1" o-- "0..1" EM       : eventManager
-NPCS    "1" o-- "0..*" BE       : behaviorQueue (Keys)
+NPCS    o-- "0..1" EM       : eventManager
+NPCS    o-- "0..*" BE       : behaviorQueue (Keys)
 
-EM      "1" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
-EM      "1" o-- "0..*" BE       : selfRequestedEvents
-EM      "1" o-- "0..*" BE       : eventRequests
+EM      o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
+EM      o-- "0..*" BE       : selfRequestedEvents
+EM      o-- "0..*" BE       : eventRequests
 
-SE      "1" o-- "0..*" NPCGO   : unspawnedNPCs
-GSE     "1" o-- "0..*" NPCGO   : unspawnedNPCs
+SE      o-- "0..*" NPCGO   : unspawnedNPCs
+GSE     o-- "0..*" NPCGO   : unspawnedNPCs
 
 ' Composition: The GameObject holds these components
 NPCGO  "1" *-- "1" NPCS        : component
 NPCGO  "1" *-- "1" BGA         : component
 
-NPCS    "1" o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
-NPCS    "1" o-- "0..*" BGA      : behaviorQueue (Values)
+NPCS    o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
+NPCS    o-- "0..*" BGA      : behaviorQueue (Values)
 
 ' The Graph contains the nodes
 BGA     "1" *-- "0..*" REA      : contains

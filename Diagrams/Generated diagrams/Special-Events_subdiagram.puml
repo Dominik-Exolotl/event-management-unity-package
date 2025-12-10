@@ -35,12 +35,12 @@ GSE --|> GE
 NPS --|> MonoBehaviour
 
 ' Generic Event Logic
-GE "1" o-- "0..*" NPS : predicates
+GE "0..*" o-- "0..*" NPS : predicates
 NPS ..> NPCGO : Evaluate(npc)
 GE ..> NPCGO : AssignNPC(assignee)
 
 ' Spawner Logic
-SE "1" o-- "0..*" NPCGO : unspawnedNPCs
-GSE "1" o-- "0..*" NPCGO : unspawnedNPCs
+SE "0..*" o-- "0..*" NPCGO : unspawnedNPCs
+GSE "0..*" o-- "0..*" NPCGO : unspawnedNPCs
 
 @enduml
