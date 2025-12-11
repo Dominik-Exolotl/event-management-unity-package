@@ -5,7 +5,7 @@ skinparam classAttributeIconSize 0
 class "BaseEvent" as BE
 
 class "GenericEvent" as GE {
-    - predicates : List<NPCPredicateScript>
+    + npcPredicates : Dictionary<string, NPCPredicateScript>
     + AssignNPC(assignTo : string, assignee : GameObject) : void
 }
 
@@ -35,7 +35,7 @@ GSE --|> GE
 NPS --|> MonoBehaviour
 
 ' Generic Event Logic
-GE "0..*" o-- "0..*" NPS : predicates
+GE "0..*" o-- "0..*" NPS : NPCPredicates(values)
 NPS ..> NPCGO : Evaluate(npc)
 GE ..> NPCGO : AssignNPC(assignee)
 

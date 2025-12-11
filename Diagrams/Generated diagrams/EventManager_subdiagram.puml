@@ -2,7 +2,6 @@
 skinparam classAttributeIconSize 0
 
 class "EventManager" as EM {
-    - handledNPCsL : List<GameObject>
     - handledNPCsDict : Dictionary<GameObject, GameObject>
     - runningEvents : List<GameObject>
     - invalidEvents : List<GameObject>
@@ -36,7 +35,7 @@ EM --|> MonoBehaviour
 
 ' Composition / Aggregation (Attributes)
 
-EM      "0..*" o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
+EM      "0..*" o-- "0..*" NPCGO   : handledNPCsDict
 EM      "0..*" o-- "0..*" BE       : selfRequestedEvents
 EM      "0..*" o-- "0..*" BE       : eventRequests
 

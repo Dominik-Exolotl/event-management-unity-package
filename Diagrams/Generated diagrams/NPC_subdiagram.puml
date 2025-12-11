@@ -7,9 +7,8 @@ package "NPC Entity" {
 
     class "NPCScript" as NPCS {
         + eventManager : EventManager
-        - readEventCalls : List<BaseEvent>
         - behaviorQueue : SortedList<BaseEvent, BehaviorGraphAgent>
-        + EnqueueBehavior(...)
+        + EnqueueBehavior(newBehavior : BehaviorGraphAgent, behaviorEvent : BaseEvent) : void
     }
 
     class "BehaviorGraphAgent" as BGA <<Unity Component>> {

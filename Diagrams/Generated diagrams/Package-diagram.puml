@@ -36,9 +36,10 @@ class "BaseEvent" as BE {
     + isSpawner : bool
     - maxConcurent : int
     + instanceCnt : int
-    - npcNames : List<string>
-    - npcGOs : List<GameObject>
-    - npcBehaviorTrees : List<BehaviorGraphAgent>
+    - instanceID : int
+    - startPredicate : Predicate
+    - denyPredicate : Predicate
+    - endPredicate : Predicate
     + assignedNPCs : Dictionary<string, GameObject>
     - NPCAssignedAs : Dictionary<GameObject, string>
     - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
@@ -48,23 +49,18 @@ class "BaseEvent" as BE {
     
     + isNPCEssential(name : string) : bool
     + isNPCEssential(npc : GameObject) : bool
-    - StartLogic() : void
-    - AwakeLogic() : void
     + getAssignedNPCs() : List<GameObject>
     + getAssignedAndOvertakenNPCs() : List<GameObject>
     + ShouldDeny() : bool
     + ShouldStart() : bool
     + ShouldEnd() : bool
     + GiveBehavior() : bool
-    + OvertakeNPC(npc : GameObject) : void
-    + ReinstateNPC(npc : GameObject) : void
     + CompareTo(other : BaseEvent) : int
 }
 
 ' --- Event Implementations ---
 
 class "GenericEvent" as GE {
-    - predicates : List<NPCPredicateScript>
     + npcPredicates : Dictionary<string, NPCPredicateScript>
     
     + AssignNPC(assignTo : string, assignee : GameObject) : void
@@ -73,7 +69,6 @@ class "GenericEvent" as GE {
 class "SpawnerEvent" as SE {
     + unspawnedNPCs : List<GameObject>
     
-    - StartLogic() : void
     + SpawnNPCs() : void
 }
 
@@ -97,7 +92,6 @@ class "NPCScript" as NPCS {
 }
 
 class "EventManager" as EM {
-    - handledNPCsL : List<GameObject>
     - handledNPCsDict : Dictionary<GameObject, GameObject>
     - runningEvents : List<GameObject>
     - invalidEvents : List<GameObject>
@@ -141,17 +135,17 @@ GSE --|> GE
 
 BE      o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
 BE      o-- "0..1" BE       : Request
-BE      o-- "0..*" NPCGO   : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
+BE      o-- "0..*" NPCGO   : assignedNPCs (Values),\nNPCAssignedAs (Keys)
 BE      o-- "0..*" NPCGO   : overtakenNPCs
-BE      o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+BE      o-- "0..*" BGA      : npcBehavior (Values)
 BE      o-- "0..*" MB      : eventEffects
 
-GE      o-- "0..*" NPCPS    : predicates\n->npcPredicates
+GE      o-- "0..*" NPCPS    : npcPredicates
 
 NPCS    o-- "0..1" EM       : eventManager
 NPCS    o-- "0..*" BE       : behaviorQueue (Keys)
 
-EM      o-- "0..*" NPCGO   : handledNPCsL,\n->handledNPCsDict
+EM      o-- "0..*" NPCGO   : handledNPCsDict
 EM      o-- "0..*" BE       : selfRequestedEvents
 EM      o-- "0..*" BE       : eventRequests
 
@@ -162,7 +156,7 @@ GSE     o-- "0..*" NPCGO   : unspawnedNPCs
 NPCGO  "1" *-- "1" NPCS        : component
 NPCGO  "1" *-- "1" BGA         : component
 
-NPCS    o-- "0..*" BE       : readEventCalls / behaviorQueue (Keys)
+NPCS    o-- "0..*" BE       : behaviorQueue (Keys)
 NPCS    o-- "0..*" BGA      : behaviorQueue (Values)
 
 ' The Graph contains the nodes

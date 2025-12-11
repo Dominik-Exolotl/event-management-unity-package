@@ -12,9 +12,10 @@ class "BaseEvent" as BE {
     + isSpawner : bool
     - maxConcurent : int
     + instanceCnt : int
-    - npcNames : List<string>
-    - npcGOs : List<GameObject>
-    - npcBehaviorTrees : List<BehaviorGraphAgent>
+    - instanceID : int
+    - startPredicate : Predicate
+    - denyPredicate : Predicate
+    - endPredicate: Predicate
     + assignedNPCs : Dictionary<string, GameObject>
     - NPCAssignedAs : Dictionary<GameObject, string>
     - NPCBehavior : Dictionary<string, BehaviorGraphAgent>
@@ -22,14 +23,10 @@ class "BaseEvent" as BE {
     - essentialNPCs : List<string>
     - eventEffects : List<MonoBehaviour>
     
-    - StartLogic() : void
-    - AwakeLogic() : void
     + ShouldDeny() : bool
     + ShouldStart() : bool
     + ShouldEnd() : bool
     + GiveBehavior() : bool
-    + OvertakeNPC(npc : GameObject) : void
-    + ReinstateNPC(npc : GameObject) : void
     + CompareTo(other : BaseEvent) : int
 }
 
@@ -55,9 +52,9 @@ SE --|> BE
 
 BE      "0..*" o-- "0..3" PS       : denialPredicate,\nendPredicate,\nstartPredicate
 BE      "0..*" o-- "0..1" BE       : Request
-BE      "0..*" o-- "0..*" NPCGO    : npcGOs,\n->assignedNPCs (Values),\n->NPCAssignedAs (Keys)
+BE      "0..*" o-- "0..*" NPCGO    : assignedNPCs (Values),\nNPCAssignedAs (Keys)
 BE      "0..*" o-- "0..*" NPCGO    : overtakenNPCs
-BE      "0..*" o-- "0..*" BGA      : npcBehaviorTrees,\n-> npcBehavior (Values)
+BE      "0..*" o-- "0..*" BGA      : npcBehavior (Values)
 BE      "0..*" o-- "0..*" MB       : eventEffects
 
 @enduml
