@@ -158,7 +158,7 @@ MonoBehaviour:
   max_concurent: 1
   instance_cnt: 0
   denial_predicate: {fileID: 0}
-  end_predicate: {fileID: 0}
+  end_predicate: {fileID: 110143360}
   start_predicate: {fileID: 0}
   npcNames:
   - sheep
@@ -195,6 +195,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2142191025}
+  - {fileID: 110143361}
   - {fileID: 561675203}
   - {fileID: 1393121401}
   m_Father: {fileID: 0}
@@ -404,6 +405,51 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2806764129013449970, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
   m_PrefabInstance: {fileID: 1909048268}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &110143359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 110143361}
+  - component: {fileID: 110143360}
+  m_Layer: 0
+  m_Name: TimedEndPredicate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &110143360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110143359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b41b798d934094e44a2853f0dcf5ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimedEndPredicate
+  maxTime: 40
+--- !u!4 &110143361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110143359}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.81879, y: 0.089999855, z: 5.17707}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 25478027}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &156179840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10589,6 +10635,51 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2875283609567305745, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
   m_PrefabInstance: {fileID: 1909048268}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1964065219
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1964065221}
+  - component: {fileID: 1964065220}
+  m_Layer: 0
+  m_Name: SecretEventEndPred
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1964065220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964065219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfebda358a5f1d44ad25271a4f653fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecretEventEndPredicate
+  maxTime: 10
+--- !u!4 &1964065221
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964065219}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2086199237}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1971706011
 GameObject:
   m_ObjectHideFlags: 0
@@ -10695,7 +10786,7 @@ MonoBehaviour:
   max_concurent: 1
   instance_cnt: 0
   denial_predicate: {fileID: 0}
-  end_predicate: {fileID: 0}
+  end_predicate: {fileID: 1964065220}
   start_predicate: {fileID: 0}
   npcNames:
   - sheep
@@ -10760,6 +10851,7 @@ Transform:
   - {fileID: 1640851993}
   - {fileID: 193555218}
   - {fileID: 2067101618}
+  - {fileID: 1964065221}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2103102195
