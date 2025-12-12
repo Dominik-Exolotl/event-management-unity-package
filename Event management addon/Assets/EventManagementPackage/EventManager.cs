@@ -6,171 +6,164 @@ using UnityEngine;
 public class EventManager : MonoBehaviour
 {
     [SerializeField]
-    private List<GameObject> handled_NPCsL = new List<GameObject>(); //NPCs, gets instantly folded into the Dict version
+    private List<GameObject> handledNPCsL = new List<GameObject>(); //NPCs, gets instantly folded into the Dict version
     [SerializeField]
-    private Dictionary<GameObject, GameObject> handled_NPCs_Dict = new Dictionary<GameObject, GameObject>();
+    private Dictionary<GameObject, GameObject> handledNPCs = new Dictionary<GameObject, GameObject>();
     
 
-    private List<GameObject> running_events = new List<GameObject>(); // instances of event prefabs
-    private List<GameObject> invalid_events = new List<GameObject>(); // invalid instances of event prefabs
+    private List<GameObject> runningEvents = new List<GameObject>(); // instances of event prefabs
+    private List<GameObject> invalidEvents = new List<GameObject>(); // invalid instances of event prefabs
 
 
     [SerializeField]
-    private List<BaseEvent> self_requested_events = new List<BaseEvent>(); // all these could be linked lists, I quess. I don't ever really need to index them, but I do often need to delete from them and insert into them at specific spots
-    private List<BaseEvent> event_requests = new List<BaseEvent>(); // can be linked list - insert where the priority fits
+    private List<BaseEvent> selfRequestedEvents = new List<BaseEvent>(); // all these could be linked lists, I quess. I don't ever really need to index them, but I do often need to delete from them and insert into them at specific spots
+    private List<BaseEvent> eventRequests = new List<BaseEvent>(); // can be linked list - insert where the priority fits
 
 
     public void Start()
     {
-        foreach (GameObject handled_NPC in handled_NPCsL)
+        foreach (GameObject handled_NPC in handledNPCsL)
         {
             handled_NPC.GetComponent<NPCscript>().setManager(this);
-            handled_NPCs_Dict.Add(handled_NPC, null);
+            handledNPCs.Add(handled_NPC, null);
         }
     }
 
-    // all of these loops could technically be coroutines and it might be less demanding
-    // + the period of the routines could be set by the dev using the addon
-    //
-    // They are placed as is, but the routines do not need to match their refresh rates - the filtering of running events wouldn't need to happen 
     public void Update()
     {
         checkEndedRunning();
         CheckSelfRequests();
         checkRequests();
-        removeInvalidRunning();
+        RemoveInvalidRunning();
     }
 
-    // check if events should continue running (via end trigger)
-    // in the reordering sequence, this should come first
-    //
-    // This should probably be at the back - we need to check whether any of the higher priority events took an essential NPC of another event
-    // I have to do this twice, I think - cause in the first run-through, I leave some NPCs be free
-    // check if events should continue running
-    // not only checking the end trigger, but also if all essential NPCs are not taken
-    // that also means checking against the highest priority event and the essentiality of this NPC in it's event
+    // Check if events should continue running (via ShouldEnd)
     private void checkEndedRunning()
     {
-        int last_index = running_events.Count - 1;
-        for (int i = running_events.Count - 1; i >= 0; i--)
+        int last_index = runningEvents.Count - 1;
+        for (int i = runningEvents.Count - 1; i >= 0; i--)
         {
-            BaseEvent runningEvent = running_events[i].GetComponent<BaseEvent>();
+            BaseEvent runningEvent = runningEvents[i].GetComponent<BaseEvent>();
             if (runningEvent.ShouldEnd())
             {
                 Debug.Log(runningEvent.name + " has been ended");
                 foreach (GameObject npc in runningEvent.getAssignedAndOvertakenNPCs())
                 {
-                    if (handled_NPCs_Dict.ContainsKey(npc))
+                    if (handledNPCs.ContainsKey(npc))
                     {
-                        handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);
+                        handledNPCs[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);
                     }
                 }
-                Destroy(running_events[i]);
-                if (running_events.Count == 1)
+                Destroy(runningEvents[i]);
+                if (runningEvents.Count == 1)
                 {
-                    running_events.Clear();
+                    runningEvents.Clear();
                 }
                 else
                 {
-                    running_events[i] = running_events[last_index--];
-                    running_events.RemoveAt(last_index);
+                    runningEvents[i] = runningEvents[last_index--];
+                    runningEvents.RemoveAt(last_index);
                 }
             }
         }
 
     }
 
-    // check if any emergent events (events requested by manager) should be generated
+    // Check if any events should requested by the manager
     private void CheckSelfRequests()
     {
-        foreach (BaseEvent toRequest in self_requested_events)
+        foreach (BaseEvent toRequest in selfRequestedEvents)
         {
-            // check if any event should be requested
             if (toRequest.ShouldStart())
             {
-                Debug.Log("Manager requested " + toRequest.name);
-                event_requests.Add(toRequest);
+                eventRequests.Add(toRequest);
             }
         }
 
     }
 
-    // check which requests should be fulfilled or completely cancelled
+    // Check which requests should be fulfilled or completely cancelled
     private void checkRequests()
     {
-        int last_index = event_requests.Count - 1;
-        for (int i = event_requests.Count - 1; i >= 0; i--) // reversed for correct removal, inefficient, tho...
+        int last_index = eventRequests.Count - 1;
+        for (int i = eventRequests.Count - 1; i >= 0; i--)
         {
-            BaseEvent request = event_requests[i];
+            BaseEvent request = eventRequests[i];
             if (!request.ShouldStart())
             {
-                if (request.can_be_postponed) continue;
+                if (request.canBePostponed) continue;
             }
             if (!request.ShouldDeny()) { 
                 Debug.Log("Starting event " + request.name);
                 InstantiateEvent(request);
             }
-            event_requests[i] = event_requests[last_index];
-            event_requests.RemoveAt(last_index--);
+            eventRequests[i] = eventRequests[last_index];
+            eventRequests.RemoveAt(last_index--);
         }
 
     }
 
+    // Create a copy of a requested event and start it
     private void InstantiateEvent(BaseEvent request)
     {
         request.IncrementInstance();
         GameObject newEventGO = Instantiate(request.Prefab);
-        running_events.Add(newEventGO);
+        runningEvents.Add(newEventGO);
         BaseEvent newEvent = newEventGO.GetComponent<BaseEvent>();
         newEvent.Request = request;
         newEvent.SetID();
         bool genericFound = true;
-        if (request.is_generic && request.is_spawner)
+
+        // Generic and spawner pre-run prep
+        if (request.isGeneric && request.isSpawner)
         {
             GenericAndSpawnerEvent newSpecialEvent = (GenericAndSpawnerEvent)newEvent;
             newSpecialEvent.SpawnNPCs();
             genericFound = pickNPCs(newSpecialEvent);
         }
-        if (request.is_generic) { genericFound = pickNPCs((GenericEvent)newEvent); }
-        if (request.is_spawner)
+        if (request.isGeneric) { genericFound = pickNPCs((GenericEvent)newEvent); }
+        if (request.isSpawner)
         {
-            SpawnerEvent newSpawnerEvent = (SpawnerEvent)newEvent; // request points to the original, newEvent to the running event
+            SpawnerEvent newSpawnerEvent = (SpawnerEvent)newEvent;
             newSpawnerEvent.SpawnNPCs();
         }
 
+        // Handle failed resolution of predicates
         if (!genericFound)
         {
-            Debug.Log("Starting event " + request.name + " failed - no NPC could've been found for a generic slot!");
-            running_events.Remove(newEventGO);
+            runningEvents.Remove(newEventGO);
             Destroy(newEventGO);
             return;
         }
 
-
+        // Update handledNPCs dictionary
         foreach (GameObject set_npc in newEvent.getAssignedNPCs())
         {
-            if (!handled_NPCs_Dict.ContainsKey(set_npc)) continue;
-            if (handled_NPCs_Dict[set_npc] != null && handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().CompareTo(newEvent) >= 0)
+            if (!handledNPCs.ContainsKey(set_npc)) continue;
+            if (handledNPCs[set_npc] != null && handledNPCs[set_npc].GetComponent<BaseEvent>().CompareTo(newEvent) >= 0)
             {
                 continue;
             }
-            if (handled_NPCs_Dict[set_npc] != null)
+            if (handledNPCs[set_npc] != null)
             {
-                handled_NPCs_Dict[set_npc].GetComponent<BaseEvent>().OvertakeNPC(set_npc);
+                handledNPCs[set_npc].GetComponent<BaseEvent>().OvertakeNPC(set_npc);
             }
-            handled_NPCs_Dict[set_npc] = newEventGO;
+            handledNPCs[set_npc] = newEventGO;
 
 
         }
+
+        // Actual running of the event started here
         newEvent.EnableEffectScripts();
         newEvent.GiveBehavior();
 
     }
 
+    // Find the first NPC fiting IsNPCValidPick from handledNPCs for each predicate in the generic event
     private bool pickNPCs(GenericEvent generate_for) {
-        Debug.Log("Choosing NPC GOs for " + generate_for.name);
         foreach (string npc_name in generate_for.npc_predicates.Keys)
         {
+            // Invalid situations
             if (generate_for.assignedNPCs[npc_name] != null) continue;
             if (generate_for.npc_predicates[npc_name] == null)
             {
@@ -178,67 +171,64 @@ public class EventManager : MonoBehaviour
                 return false;
             }
 
-            generate_for.AssignNPC(npc_name, handled_NPCs_Dict.Keys
+            // Grab the first fiting IsNPCValidPick
+            generate_for.AssignNPC(npc_name, handledNPCs.Keys
                                                     .Where(npc => generate_for.npc_predicates[npc_name].Evaluate(npc))
-                                                    .Where(npc => isNPCValidPick(npc_name, npc, handled_NPCs_Dict.GetValueOrDefault(npc), generate_for))
+                                                    .Where(npc => IsNPCValidPick(npc_name, npc, handledNPCs.GetValueOrDefault(npc), generate_for))
                                                     .FirstOrDefault());
 
+            // Handle not finding a fiting NPC for an essential NPC slot
             if (generate_for.assignedNPCs[npc_name] == null && generate_for.isNPCEssential(npc_name))
             {
-                Debug.Log(npc_name + " continued to be null after looking for fitting npc, but " + npc_name + " is essential for " + generate_for.name);
                 return false;
             }
-            Debug.Log(generate_for.assignedNPCs[npc_name] + " picked in place of " + npc_name + " in event " + generate_for.name);
         }
         return true;
     }
 
-    private bool isNPCValidPick(string name, GameObject npc, GameObject runningEventGO, BaseEvent requestedEvent)
+    // Check if an NPC can be picked for a given event
+    private bool IsNPCValidPick(string name, GameObject npc, GameObject runningEventGO, BaseEvent requestedEvent)
     {
         if (runningEventGO == null) return true;
-        if (requestedEvent.getAssignedNPCs().Contains(npc)) return false; // npc already picked for this event
+        if (requestedEvent.getAssignedNPCs().Contains(npc)) return false;
         BaseEvent runningEvent = runningEventGO.GetComponent<BaseEvent>();
         if (runningEvent.isNPCEssential(npc) && !requestedEvent.isNPCEssential(name)) return false;
         if (!runningEvent.isNPCEssential(npc) && requestedEvent.isNPCEssential(name)) return true;
         if (runningEvent.isNPCEssential(npc) && runningEvent.priority < requestedEvent.priority)
         {
-            invalid_events.Add(runningEventGO);
+            invalidEvents.Add(runningEventGO);
             npc.GetComponent<NPCscript>().RemoveBehavior(runningEvent);
         }
         return runningEvent.priority < requestedEvent.priority; //is essential in both or is not essential in both
     }
 
-    private void removeInvalidRunning()
+    // Remove all events invalidated by picking essential NPCs for a different event
+    private void RemoveInvalidRunning()
     {
-        foreach (GameObject invalidEventGO in invalid_events)
+        foreach (GameObject invalidEventGO in invalidEvents)
         {
             BaseEvent invalidEvent = invalidEventGO.GetComponent<BaseEvent>();
             foreach (GameObject npc in invalidEvent.getAssignedAndOvertakenNPCs())
             {
-                handled_NPCs_Dict[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(invalidEvent);
+                handledNPCs[npc] = npc.GetComponent<NPCscript>().RemoveBehavior(invalidEvent);
             }
             invalidEvent.DisableEffectScripts();
-            running_events.Remove(invalidEventGO);
+            runningEvents.Remove(invalidEventGO);
             invalidEvent.DecrementInstance();
             Destroy(invalidEventGO);
         }
-        invalid_events.Clear();
-            // This should probably be at the back - we need to check whether any of the higher priority events took an essential NPC of another event
-            // I have to do this twice, I think - cause in the first run-through, I leave some NPCs be free
-            // check if events should continue running
-            // not only checking the end trigger, but also if all essential NPCs are not taken
-            // that also means checking against the highest priority event and the essentiality of this NPC in it's event
+        invalidEvents.Clear();
 
     }
 
     public void StopHandling(GameObject npc)
     {
         if (npc == null) return;
-        handled_NPCs_Dict.Remove(npc);
+        handledNPCs.Remove(npc);
     }
 
     public void Request(BaseEvent request){
-        event_requests.Add(request);
+        eventRequests.Add(request);
     }
 
 }

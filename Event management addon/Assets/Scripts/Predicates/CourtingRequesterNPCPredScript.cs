@@ -11,7 +11,6 @@ public class CourtingRequesterNPCPredScript : NPCPredicateScript
         }
         if (npc.GetComponent<Sheep>().wantsToCourt)
         {
-            Debug.Log("Courting requester chosen: " + npc.name);
             this.transform.parent.GetComponentInChildren<CourtingNPCPredScript>().instigator = npc;
             return true;
         }

@@ -9,13 +9,11 @@ public class Wolf : GenericNPC
     public int sheepInSight { get; private set; } = 0;
     public List<GameObject> sheepGOs = new List<GameObject>();
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         sheepInSight = sheepGOs.Count;
     }
 
-    // Update is called once per frame
     void Update()
     {
         

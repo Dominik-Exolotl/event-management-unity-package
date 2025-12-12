@@ -21,7 +21,6 @@ public class Sheep : GenericNPC
     {
         if (wantsToCourt && GetComponent<NPCscript>().IsQueued(courtingEvent))
         {
-            Debug.Log("Wants to court being reset");
             wantsToCourt = false;
         }
     }

@@ -10,7 +10,6 @@ public partial class SheepSpotedCondition : Condition
 
     public override bool IsTrue()
     {
-        Debug.Log(Self.Value.name + "spotted " + Self.Value.GetComponent<Wolf>().sheepInSight + " sheep");
         return Self.Value.GetComponent<Wolf>().sheepInSight > 0;
     }
 

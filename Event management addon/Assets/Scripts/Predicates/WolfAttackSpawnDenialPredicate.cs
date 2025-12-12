@@ -6,6 +6,6 @@ public class WolfAttackSpawnDenialPredicate : PredicateScript
 
     public override bool Evaluate()
     {
-        return WolfAttackEvent.instance_cnt > 0;
+        return WolfAttackEvent.instanceCnt > 0;
     }
 }

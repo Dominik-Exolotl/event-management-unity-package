@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
@@ -16,6 +15,7 @@ public class NPCscript : MonoBehaviour
     
     protected void StartLogic()
     {
+        // copying the initial behavior of the NPC into a hidden child GO
         GameObject initBehaviorHolder = new GameObject("initialBehavior");
         initBehaviorHolder.transform.SetParent(this.transform, false);
         initBehaviorHolder.AddComponent<BehaviorGraphAgent>();
@@ -42,6 +42,7 @@ public class NPCscript : MonoBehaviour
         StartLogic();
     }
 
+    // Replaces the graph and variables of the behavior graph agent with ones on top of the queue
     private void giveSelfBehavior()
     {
         BehaviorGraphAgent givenBehavior;
@@ -67,6 +68,7 @@ public class NPCscript : MonoBehaviour
         }
     }
 
+    // Removes the behavior graph and blackboard variables enqueued by given event
     public GameObject RemoveBehavior(BaseEvent behaviorEvent)
     {
         if (behaviorEvent == null || behaviorQueue.Count == 0 || !behaviorQueue.ContainsKey(behaviorEvent)) return null;
@@ -85,6 +87,7 @@ public class NPCscript : MonoBehaviour
         return behaviorQueue.ContainsKey(behaviorEvent);
     }
 
+    // Adds the given behavior into the behavior queue based on the event queueing the behavior
     public void EnqueueBehavior(BehaviorGraphAgent newBehavior, BaseEvent behaviorEvent)
     {
         if (behaviorQueue.Count <= 0)
@@ -94,11 +97,11 @@ public class NPCscript : MonoBehaviour
             return;
         }
 
-        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) > 0 && !behaviorEvent.can_queue_behavior)
+        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) > 0 && !behaviorEvent.canQueueBehavior)
         {
             return;
         }
-        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) <= 0 && !behaviorQueue.Keys[^1].can_queue_behavior)
+        if (behaviorQueue.Keys[^1].CompareTo(behaviorEvent) <= 0 && !behaviorQueue.Keys[^1].canQueueBehavior)
         {
             behaviorQueue.Remove(behaviorQueue.Keys[^1]);
         }

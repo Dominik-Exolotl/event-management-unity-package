@@ -11,10 +11,9 @@ public class SpawnerEvent : BaseEvent
     protected new void StartLogic()
     {
         base.StartLogic();
-        is_spawner = true;
+        isSpawner = true;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         StartLogic();
@@ -25,10 +24,9 @@ public class SpawnerEvent : BaseEvent
         AwakeLogic();
     }
 
-    // Only to be called on an instance of the event
+    // Unhides all the NPCs marked as unspawned
     public void SpawnNPCs()
     {
-        Debug.Log("Spawning " + unspawnedNPCs.Count + " NPCs");
         for (int i = 0; i < unspawnedNPCs.Count; i++)
         {
             unspawnedNPCs[i].SetActive(true);

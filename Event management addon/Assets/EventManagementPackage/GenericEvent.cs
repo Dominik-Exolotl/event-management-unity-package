@@ -11,7 +11,7 @@ public class GenericEvent : BaseEvent
     void Start()
     {
         StartLogic();
-        is_generic = true;
+        isGeneric = true;
     }
 
     private void Awake()
@@ -23,12 +23,11 @@ public class GenericEvent : BaseEvent
         }
     }
 
-    // Only to be called on an instance of the event
+    // Adds an NPC fiting assigned-to predicate to the event
     public void AssignNPC(string assign_to, GameObject assignee)
     {
         if (assignee != null && npc_predicates[assign_to].Evaluate(assignee))
         {
-            Debug.Log("Assigning NPC " + assignee.name + " as " + assign_to + " in event " + this.name);
             assignedNPCs[assign_to] = assignee;
             NPCAssignedAs[assignee] = assign_to;
         }

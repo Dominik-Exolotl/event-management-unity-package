@@ -24,12 +24,9 @@ public partial class GrazeAction : Action
 
         if (sheepVars.hunger >= 1.0 || (sheepVars.hunger >= 0.8 && UnityEngine.Random.Range(0.0f, 1.0f) >= 0.75f))
         {
-            // sheepVars.printHunger();
             return Status.Success;
         }
         sheepVars.changeHunger(sheepVars.eatRate * Time.deltaTime);
-        //hunger += sheepVars.eatRate * Time.deltaTime;
-        //Debug.Log(sheep.name + ": Eating - " + hunger);
         return Status.Running;
     }
 

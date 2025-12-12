@@ -28,9 +28,6 @@ public partial class BahAction : Action
     {
 
         sheep.GetComponent<GenericNPC>().changeHunger(-Time.deltaTime * (sheep.GetComponent<GenericNPC>().eatRate * 0.1f));
-        //sheep.GetComponent<Sheep>().printHunger();
-        //Debug.Log(sheep.name + " is this hungry: " + hunger);
-        //hunger -= Time.deltaTime * (sheep.GetComponent<Sheep>().eatRate * 0.1f);
         bahTimer -= Time.deltaTime;
         if (bahTimer < 0)
         {

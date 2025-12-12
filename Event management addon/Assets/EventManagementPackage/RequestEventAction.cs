@@ -13,7 +13,6 @@ public partial class RequestEventAction : Action
 
     protected override Status OnStart()
     {
-        Debug.Log(EventRequest.Value.name + " has been requested by " + Self.Value.name);
         Self.Value.GetComponent<GenericNPC>().eventManager.Request(EventRequest.Value.GetComponent<BaseEvent>());
         return Status.Success;
     }

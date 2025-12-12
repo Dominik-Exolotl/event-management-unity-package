@@ -11,17 +11,17 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     public BaseEvent Request;
     [SerializeField] private string description;
     public int priority;
-    public bool can_be_postponed = false; // if true, enables denied event requests to return into the event request list
-    public bool can_queue_behavior = true; // if true, enables replaced or requested lower priority event behavior queuing
-    public bool is_generic = false;
-    public bool is_spawner = false;
-    [SerializeField] private int max_concurent = 1;
-    public int instance_cnt = 0;
-    private int instance_id;
+    public bool canBePostponed = false; // if true, enables denied event requests to return into the event request list
+    public bool canQueueBehavior = true; // if true, enables replaced or requested lower priority event behavior queuing
+    public bool isGeneric = false;
+    public bool isSpawner = false;
+    [SerializeField] private int maxConcurent = 1;
+    public int instanceCnt = 0;
+    private int instanceID;
 
-    [SerializeField] private PredicateScript denial_predicate;
-    [SerializeField] private PredicateScript end_predicate;
-    [SerializeField] private PredicateScript start_predicate;
+    [SerializeField] private PredicateScript denialPredicate;
+    [SerializeField] private PredicateScript endPredicate;
+    [SerializeField] private PredicateScript startPredicate;
 
     // Assign actuall NPC GOs to their string name within the event.
     [SerializeField] protected List<string> npcNames; // only used for instantiation, 
@@ -47,12 +47,11 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     protected void AwakeLogic()
     {
-        for (int i = 0; i < npcNames.Count; i++) // here because dicts are not serializable
+        for (int i = 0; i < npcNames.Count; i++)
         {
             assignedNPCs.Add(npcNames[i], npcGOs[i]);
-            // NPCAssignedAs was here, but couldn't work on Generic events
             NPCBehavior.Add(npcNames[i], npcBehaviorTrees[i]);
-            if (npcGOs[i] == null && !is_generic) // has to be here for uninstantiated generic events
+            if (npcGOs[i] == null && !isGeneric)
             {
                 Debug.LogError("NPC " + npcNames[i] + " in event " + this.name + " doesn't have an assigned GameObject!");
                 continue;
@@ -61,7 +60,6 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
             {
                 continue;
             }
-            Debug.Log("Assigned " + npcGOs[i]);
             NPCAssignedAs.Add(npcGOs[i], npcNames[i]);
 
         }
@@ -81,12 +79,11 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     public void SetID()
     {
-        this.instance_id = instance_cnt;
+        this.instanceID = instanceCnt;
     }
 
     public List<GameObject> getAssignedNPCs()
     {
-        Debug.Log("getAssignedNPCs() returned " + assignedNPCs.Values.Count + " GOs");
         return new List<GameObject>(assignedNPCs.Values);
     }
 
@@ -117,15 +114,15 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     public bool ShouldDeny()
     {
-        if (max_concurent != -1 && instance_cnt >= max_concurent) { return true; }
-        if (denial_predicate == null) { return false; }
-        return denial_predicate.Evaluate();
+        if (maxConcurent != -1 && instanceCnt >= maxConcurent) { return true; }
+        if (denialPredicate == null) { return false; }
+        return denialPredicate.Evaluate();
     } 
 
     public bool ShouldStart()
     {
-        if (start_predicate == null) { return true; }
-        return start_predicate.Evaluate();
+        if (startPredicate == null) { return true; }
+        return startPredicate.Evaluate();
     }
 
     public bool ShouldEnd()
@@ -148,15 +145,14 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
             }
         }
         if (!foundNonNull && overtakenNPCs.Count == 0) return false;
-        if (end_predicate == null) return false;
-        return end_predicate.Evaluate();
+        if (endPredicate == null) return false;
+        return endPredicate.Evaluate();
     }
 
     public bool GiveBehavior()
     {
         foreach (string npcName in NPCBehavior.Keys)
         {
-            Debug.Log("Giving behavior to " + npcName + " in event " + this.name);
             BehaviorGraphAgent newBehavior;
             NPCBehavior.TryGetValue(npcName, out newBehavior);
             GameObject behavingNPC;
@@ -179,6 +175,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
             Dictionary<string, GameObject> VariableNameToGO = new Dictionary<string, GameObject>(); // A dictionary of NPC listed by their name in this event and the corresponding assigned GO
             List<string> NotPickedGenericNPCBlackboardNames = new List<string>(); // A list of the blackboard variable of the generic NPC GOs
 
+            // Updating special variables used by generic and spawner events in the blackboard
             foreach (var variable in newBehavior.BlackboardReference.Blackboard.Variables)
             {
                 // GO variable found, variable /NPCname/-Name to be used
@@ -220,14 +217,12 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     // corresponding Blackboard GO variable previously already found
                     if (NotPickedGenericNPCBlackboardNames.Contains(variable.Name.Split("-")[0]))
                     {
-                        Debug.Log("Variable " + variable.Name + " immediately assigned to " + variable.Name.Split("-")[0]);
                         newBehavior.BlackboardReference.SetVariableValue(variable.Name.Split("-")[0], CorrespondingNPC);
                     }
 
                     // corresponding Blackboard GO variable not yet found
                     else
                     {
-                        Debug.Log("Variable " + variable.Name + " added to VariableNameToGO");
                         VariableNameToGO.Add(variable.Name, CorrespondingNPC);
                     }
                     continue;
@@ -248,13 +243,14 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         return true;
     }
 
+    // Unassign NPC from this event, but keep it in overtaken
     public void OvertakeNPC(GameObject npc)
     {
         if (npc == null || !NPCAssignedAs.ContainsKey(npc))
         {
             return;
         }
-        if (can_queue_behavior)
+        if (canQueueBehavior)
         {
             overtakenNPCs.Add(NPCAssignedAs[npc], npc);
         }
@@ -267,9 +263,10 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         NPCAssignedAs.Remove(npc);
     }
 
+    // Reassign a previously overtaken NPC back into assignedNPCs
     public void ReinstateNPC(GameObject npc)
     {
-        if (!can_queue_behavior || npc == null || !overtakenNPCs.ContainsValue(npc))
+        if (!canQueueBehavior || npc == null || !overtakenNPCs.ContainsValue(npc))
         {
             return;
         }
@@ -282,12 +279,12 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
 
     public void IncrementInstance()
     {
-        instance_cnt++;
+        instanceCnt++;
         return;
     }
     public void DecrementInstance()
     {
-        instance_cnt--;
+        instanceCnt--;
         return;
     }
 
@@ -296,7 +293,7 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
         if (other == null) return 1;
         if (priority != other.priority) return priority - other.priority;
         if (essentialNPCs.Count != other.essentialNPCs.Count) return other.essentialNPCs.Count - essentialNPCs.Count;
-        if (instance_id != other.instance_id) return other.instance_id - instance_id;
+        if (instanceID != other.instanceID) return other.instanceID - instanceID;
         return name.CompareTo(other.name);
     }
 

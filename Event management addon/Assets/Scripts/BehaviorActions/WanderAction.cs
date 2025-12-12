@@ -11,8 +11,6 @@ public partial class WanderAction : Action
 {
     [SerializeReference]
     public BlackboardVariable<GameObject> sheepObject;
-    //[SerializeField]
-    //public float hunger;
     private GameObject sheep;
     public float minWanderRadius = 5f;
     public float maxWanderRadius = 5f;
@@ -27,7 +25,6 @@ public partial class WanderAction : Action
         sheep = sheepObject.Value;
         targetPosition = (Vector2)sheep.transform.position + UnityEngine.Random.insideUnitCircle * UnityEngine.Random.Range(minWanderRadius, maxWanderRadius);
         wanderTimer = UnityEngine.Random.Range(minTillWander, maxTillWander);
-        //Debug.Log(sheep.name + " started wandering until " + wanderTimer);
         return Status.Running;
     }
 
