@@ -158,7 +158,7 @@ MonoBehaviour:
   maxConcurent: 1
   instanceCnt: 0
   denialPredicate: {fileID: 0}
-  endPredicate: {fileID: 110143360}
+  endPredicate: {fileID: 0}
   startPredicate: {fileID: 0}
   npcNames:
   - sheep
@@ -195,68 +195,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2142191025}
-  - {fileID: 110143361}
   - {fileID: 561675203}
   - {fileID: 1393121401}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &42863262
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.999
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 16.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1272796816165297361, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6071168332849413013, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
 --- !u!1 &53986195
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,51 +347,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2806764129013449970, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
   m_PrefabInstance: {fileID: 1909048268}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &110143359
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 110143361}
-  - component: {fileID: 110143360}
-  m_Layer: 0
-  m_Name: TimedEndPredicate
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &110143360
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110143359}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b41b798d934094e44a2853f0dcf5ca4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimedEndPredicate
-  maxTime: 40
---- !u!4 &110143361
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110143359}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.81879, y: 0.089999855, z: 5.17707}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 25478027}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &156179840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -527,6 +424,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747745]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338764].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -575,8 +477,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747745].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -631,6 +537,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747745].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626125
       objectReference: {fileID: 0}
@@ -660,7 +570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996612
+      value: 556940334944747745
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338764].GUID.m_Value0
@@ -757,6 +667,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626178].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747745].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747745].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -1860,6 +1778,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747746]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338765].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -1908,8 +1831,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747746].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -1964,6 +1891,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747746].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626126
       objectReference: {fileID: 0}
@@ -1993,7 +1924,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996613
+      value: 556940334944747746
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338765].GUID.m_Value0
@@ -2090,6 +2021,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626179].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747746].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747746].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -2881,6 +2820,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747747]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338766].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -2929,8 +2873,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747747].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -2985,6 +2933,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747747].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626127
       objectReference: {fileID: 0}
@@ -3014,7 +2966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996614
+      value: 556940334944747747
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338766].GUID.m_Value0
@@ -3111,6 +3063,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626180].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747747].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747747].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -5063,6 +5023,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747748]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338767].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -5111,8 +5076,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747748].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -5167,6 +5136,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747748].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626128
       objectReference: {fileID: 0}
@@ -5196,7 +5169,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996615
+      value: 556940334944747748
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338767].GUID.m_Value0
@@ -5293,6 +5266,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626181].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747748].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747748].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -6203,6 +6184,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747749]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338768].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -6251,8 +6237,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747749].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -6307,6 +6297,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747749].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626129
       objectReference: {fileID: 0}
@@ -6336,7 +6330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996616
+      value: 556940334944747749
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338768].GUID.m_Value0
@@ -6433,6 +6427,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626182].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747749].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747749].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -7480,6 +7482,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747750]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338769].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -7528,8 +7535,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747750].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -7584,6 +7595,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747750].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626130
       objectReference: {fileID: 0}
@@ -7613,7 +7628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996617
+      value: 556940334944747750
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338769].GUID.m_Value0
@@ -7710,6 +7725,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626183].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747750].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747750].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -8704,6 +8727,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747751]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626157].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -8720,8 +8748,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747751].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626157].m_Value
@@ -8740,6 +8772,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747751].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[3]'
       value: 556940258839626157
       objectReference: {fileID: 0}
@@ -8754,6 +8790,10 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[6]'
       value: 556940258839626184
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
+      value: 556940334944747751
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626157].GUID.m_Value0
@@ -8786,6 +8826,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626184].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747751].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747751].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -9955,6 +10003,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747752]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338771].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -10003,8 +10056,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747752].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -10059,6 +10116,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747752].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626132
       objectReference: {fileID: 0}
@@ -10088,7 +10149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996619
+      value: 556940334944747752
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338771].GUID.m_Value0
@@ -10185,6 +10246,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626185].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747752].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747752].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -11459,6 +11528,11 @@ PrefabInstance:
         UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: 'managedReferences[556940334944747753]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338772].Name
       value: Herd
       objectReference: {fileID: 0}
@@ -11507,8 +11581,12 @@ PrefabInstance:
       value: EscapeEvent
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747753].Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742027074307061].m_Value
@@ -11563,6 +11641,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 25478025}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747753].m_Value
+      value: 
+      objectReference: {fileID: 6958296608874840486}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[0]'
       value: 556940258839626133
       objectReference: {fileID: 0}
@@ -11592,7 +11674,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
-      value: 556940221076996620
+      value: 556940334944747753
       objectReference: {fileID: 0}
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[25742460085338772].GUID.m_Value0
@@ -11689,6 +11771,14 @@ PrefabInstance:
     - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: managedReferences[556940258839626186].GUID.m_Value1
       value: 6944710969501994663
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747753].GUID.m_Value0
+      value: 4025150056751345062
+      objectReference: {fileID: 0}
+    - target: {fileID: 683889131420991253, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
+      propertyPath: managedReferences[556940334944747753].GUID.m_Value1
+      value: 564187567101375951
       objectReference: {fileID: 0}
     - target: {fileID: 804265100890968336, guid: be7df61a9d8855f4c8d8c75ad1951935, type: 3}
       propertyPath: m_Graph
@@ -13354,11 +13444,161 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1587609541134572069, guid: 1e18602fd87e1c54fa6e57882b49b9c1, type: 3}
   m_PrefabInstance: {fileID: 4998521365994797575}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6958296608874840486 stripped
+--- !u!1 &6958296608874840486
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 6071168332849413013, guid: 5b32a44dcdd41ad4cb5859354c1cb577, type: 3}
-  m_PrefabInstance: {fileID: 42863262}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6958296608874840492}
+  - component: {fileID: 6958296608874840491}
+  - component: {fileID: 6958296608874840490}
+  - component: {fileID: 6958296608874840489}
+  - component: {fileID: 6958296608874840488}
+  - component: {fileID: 6958296608874840487}
+  m_Layer: 9
+  m_Name: Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!54 &6958296608874840487
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6958296608874840486}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &6958296608874840488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6958296608874840486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4c4d642b75bd4541a94945cfdf01d81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  speed: 50
+--- !u!136 &6958296608874840489
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6958296608874840486}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &6958296608874840490
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6958296608874840486}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &6958296608874840491
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6958296608874840486}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &6958296608874840492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6958296608874840486}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.6, y: 0.999, z: 16.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6974756692647811984
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13581,7 +13821,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 963194228}
   - {fileID: 705507995}
-  - {fileID: 42863262}
+  - {fileID: 6958296608874840492}
   - {fileID: 1890811218}
   - {fileID: 712830320}
   - {fileID: 4998521365994797575}
