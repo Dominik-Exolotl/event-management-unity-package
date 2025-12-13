@@ -17,7 +17,7 @@ public class RainEffect : MonoBehaviour
 
     void OnDisable()
     {
-        if (originalColor == null) return;
+        if (originalColor == null || ground == null) return;
         ground.GetComponent<Renderer>().material.color = originalColor;
     }
 }
