@@ -138,15 +138,15 @@ MonoBehaviour:
   Request: {fileID: 0}
   description: 
   priority: 0
-  can_be_postponed: 1
-  can_queue_behavior: 1
-  is_generic: 1
-  is_spawner: 0
-  max_concurent: 1
-  instance_cnt: 0
-  denial_predicate: {fileID: 0}
-  end_predicate: {fileID: 1386734156267093936}
-  start_predicate: {fileID: 0}
+  canBePostponed: 0
+  canQueueBehavior: 1
+  isGeneric: 1
+  isSpawner: 0
+  maxConcurent: 1
+  instanceCnt: 0
+  denialPredicate: {fileID: 0}
+  endPredicate: {fileID: 1386734156267093936}
+  startPredicate: {fileID: 0}
   npcNames:
   - self
   - other
@@ -159,6 +159,7 @@ MonoBehaviour:
   essentialNPCs:
   - self
   - other
+  eventEffects: []
   predicates:
   - {fileID: 0}
   - {fileID: 6061486169646089899}
@@ -409,7 +410,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sheep
   initialBehavior: {fileID: 0}
-  readEventCalls: []
   hunger: 0.8
   eatRate: 0.2
   wanderSpeed: 2
