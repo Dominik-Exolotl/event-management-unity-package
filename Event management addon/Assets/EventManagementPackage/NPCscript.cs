@@ -42,6 +42,11 @@ public class NPCscript : MonoBehaviour
         StartLogic();
     }
 
+    public int GetTopPriority()
+    {
+        return behaviorQueue.Count > 0 ? behaviorQueue.Keys[^1].priority : -1;
+    }
+
     // Replaces the graph and variables of the behavior graph agent with ones on top of the queue
     private void giveSelfBehavior()
     {

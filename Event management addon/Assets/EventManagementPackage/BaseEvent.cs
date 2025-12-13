@@ -115,6 +115,8 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
     public bool ShouldDeny()
     {
         if (maxConcurent != -1 && instanceCnt >= maxConcurent) { return true; }
+        // All NPCs currently in higher priority events and behavior cannot be queued
+        if (!canQueueBehavior && assignedNPCs.Values.FirstOrDefault(npc => npc != null && npc.GetComponent<NPCscript>().GetTopPriority() <= priority) == null) { return true; }
         if (denialPredicate == null) { return false; }
         return denialPredicate.Evaluate();
     } 
@@ -135,16 +137,16 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                 return true;
             }
         }
-        bool foundNonNull = false;
-        foreach (GameObject npcGO in assignedNPCs.Values)
+        bool foundBehaving = false;
+        foreach (GameObject npcGO in getAssignedAndOvertakenNPCs())
         {
-            if (npcGO != null)
+            if (npcGO != null && npcGO.GetComponent<NPCscript>().IsQueued(this))
             {
-                foundNonNull = true;
+                foundBehaving = true;
                 break;
             }
         }
-        if (!foundNonNull && overtakenNPCs.Count == 0) return false;
+        if (!foundBehaving) return true;
         if (endPredicate == null) return false;
         return endPredicate.Evaluate();
     }
@@ -184,13 +186,11 @@ public class BaseEvent : MonoBehaviour, IComparable<BaseEvent>
                     // /NPCname/-Name string variable already found and resolved to assigned GO
                     if (VariableNameToGO.Keys.Contains(variable.Name + "-Name"))
                     {
-                        Debug.Log("Variable " + variable.Name + " immediately retrieved to " + variable.Name + "-Name");
                         newBehavior.BlackboardReference.SetVariableValue(variable.Name, VariableNameToGO[variable.Name + "-Name"]);
                     }
                     // /NPCname/-Name string variable not yet found, being looked for
                     else
                     {
-                        Debug.Log("Variable " + variable.Name + " added to NotPickedGenericNPCBlackboardNames");
                         NotPickedGenericNPCBlackboardNames.Add(variable.Name);
                     }
                     continue;

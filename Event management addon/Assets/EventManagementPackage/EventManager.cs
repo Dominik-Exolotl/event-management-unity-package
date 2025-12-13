@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Behavior;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 public class EventManager : MonoBehaviour
@@ -85,7 +86,6 @@ public class EventManager : MonoBehaviour
     // Check which requests should be fulfilled or completely cancelled
     private void checkRequests()
     {
-        int last_index = eventRequests.Count - 1;
         for (int i = eventRequests.Count - 1; i >= 0; i--)
         {
             BaseEvent request = eventRequests[i];
@@ -93,12 +93,11 @@ public class EventManager : MonoBehaviour
             {
                 if (request.canBePostponed) continue;
             }
-            if (!request.ShouldDeny()) { 
-                Debug.Log("Starting event " + request.name);
+            if (!request.ShouldDeny()) {
+                Debug.Log("Instantiating event " + request.name);
                 InstantiateEvent(request);
             }
-            eventRequests[i] = eventRequests[last_index];
-            eventRequests.RemoveAt(last_index--);
+            eventRequests.Remove(request);
         }
 
     }
@@ -119,9 +118,9 @@ public class EventManager : MonoBehaviour
         {
             GenericAndSpawnerEvent newSpecialEvent = (GenericAndSpawnerEvent)newEvent;
             newSpecialEvent.SpawnNPCs();
-            genericFound = pickNPCs(newSpecialEvent);
+            genericFound = genericFound && pickNPCs(newSpecialEvent);
         }
-        if (request.isGeneric) { genericFound = pickNPCs((GenericEvent)newEvent); }
+        if (request.isGeneric) { genericFound = genericFound && pickNPCs((GenericEvent)newEvent); }
         if (request.isSpawner)
         {
             SpawnerEvent newSpawnerEvent = (SpawnerEvent)newEvent;
@@ -133,6 +132,10 @@ public class EventManager : MonoBehaviour
         {
             runningEvents.Remove(newEventGO);
             Destroy(newEventGO);
+            if (!request.canBePostponed)
+            {
+                eventRequests.Remove(request);
+            }
             return;
         }
 
@@ -154,6 +157,7 @@ public class EventManager : MonoBehaviour
         }
 
         // Actual running of the event started here
+        Debug.Log("Starting event " + request.name + " with " + string.Join(", ", newEvent.assignedNPCs));
         newEvent.EnableEffectScripts();
         newEvent.GiveBehavior();
 
@@ -189,8 +193,9 @@ public class EventManager : MonoBehaviour
     // Check if an NPC can be picked for a given event
     private bool IsNPCValidPick(string name, GameObject npc, GameObject runningEventGO, BaseEvent requestedEvent)
     {
-        if (runningEventGO == null) return true;
         if (requestedEvent.getAssignedNPCs().Contains(npc)) return false;
+        if (runningEventGO == null) return true;
+        Debug.Log(string.Join(", ", requestedEvent.getAssignedNPCs()) +  npc + requestedEvent.getAssignedNPCs().Contains(npc));
         BaseEvent runningEvent = runningEventGO.GetComponent<BaseEvent>();
         if (runningEvent.isNPCEssential(npc) && !requestedEvent.isNPCEssential(name)) return false;
         if (!runningEvent.isNPCEssential(npc) && requestedEvent.isNPCEssential(name)) return true;
