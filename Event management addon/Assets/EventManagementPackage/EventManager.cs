@@ -41,7 +41,6 @@ public class EventManager : MonoBehaviour
     // Check if events should continue running (via ShouldEnd)
     private void checkEndedRunning()
     {
-        int last_index = runningEvents.Count - 1;
         for (int i = runningEvents.Count - 1; i >= 0; i--)
         {
             BaseEvent runningEvent = runningEvents[i].GetComponent<BaseEvent>();
@@ -56,15 +55,7 @@ public class EventManager : MonoBehaviour
                     }
                 }
                 Destroy(runningEvents[i]);
-                if (runningEvents.Count == 1)
-                {
-                    runningEvents.Clear();
-                }
-                else
-                {
-                    runningEvents[i] = runningEvents[last_index--];
-                    runningEvents.RemoveAt(last_index);
-                }
+                runningEvents.RemoveAt(i);
             }
         }
 
@@ -94,7 +85,6 @@ public class EventManager : MonoBehaviour
                 if (request.canBePostponed) continue;
             }
             if (!request.ShouldDeny()) {
-                Debug.Log("Instantiating event " + request.name);
                 InstantiateEvent(request);
             }
             eventRequests.Remove(request);
@@ -157,7 +147,7 @@ public class EventManager : MonoBehaviour
         }
 
         // Actual running of the event started here
-        Debug.Log("Starting event " + request.name + " with " + string.Join(", ", newEvent.assignedNPCs));
+        Debug.Log("Starting event " + request.name);
         newEvent.EnableEffectScripts();
         newEvent.GiveBehavior();
 
@@ -195,7 +185,6 @@ public class EventManager : MonoBehaviour
     {
         if (requestedEvent.getAssignedNPCs().Contains(npc)) return false;
         if (runningEventGO == null) return true;
-        Debug.Log(string.Join(", ", requestedEvent.getAssignedNPCs()) +  npc + requestedEvent.getAssignedNPCs().Contains(npc));
         BaseEvent runningEvent = runningEventGO.GetComponent<BaseEvent>();
         if (runningEvent.isNPCEssential(npc) && !requestedEvent.isNPCEssential(name)) return false;
         if (!runningEvent.isNPCEssential(npc) && requestedEvent.isNPCEssential(name)) return true;
