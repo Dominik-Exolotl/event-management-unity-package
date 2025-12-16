@@ -9,9 +9,15 @@
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
-/[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+
+/Builds/Performance build/*
+!/Builds/Performance build/*.exe
+/Builds/Performance build/*Crash*.exe
+/Builds/Demo build/*
+!/Builds/Demo build/*.exe
+/Builds/Demo build/*Crash*.exe
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data
