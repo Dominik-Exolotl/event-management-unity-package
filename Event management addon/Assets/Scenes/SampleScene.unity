@@ -11312,6 +11312,7 @@ MonoBehaviour:
   - rid: 556940258839626107
   - rid: 556940258839626108
   - rid: 556940258839626109
+  - rid: 556940397527171989
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
@@ -11349,6 +11350,14 @@ MonoBehaviour:
           m_Value1: 13182044067924374967
         Name: SecretEvent
         m_Value: {fileID: 2086199235}
+    - rid: 556940397527171989
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14966290974059657624
+          m_Value1: 13219806425527355585
+        Name: EscapeDestination
+        m_Value: {fileID: 1393121400}
 --- !u!1 &2144745356
 GameObject:
   m_ObjectHideFlags: 0
@@ -12564,6 +12573,7 @@ MonoBehaviour:
   - rid: 556940258839626116
   - rid: 556940258839626117
   - rid: 556940258839626118
+  - rid: 556940398178599146
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
@@ -12617,6 +12627,14 @@ MonoBehaviour:
           m_Value1: 9128514033948495059
         Name: CourtingEvent
         m_Value: {fileID: 1785275373}
+    - rid: 556940398178599146
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11621417232558800764
+          m_Value1: 970956642142730375
+        Name: Player
+        m_Value: {fileID: 6958296608874840486}
 --- !u!1 &969247681118431083
 GameObject:
   m_ObjectHideFlags: 0
