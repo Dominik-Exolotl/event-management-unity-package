@@ -17,6 +17,7 @@ The scene consists of several key components interacting via the Event Manager:
 * **K:** Force end the **Secret Event**.
 * **P:** Force trigger the **Spawning Wolf Attack**.
 * **R:** Force trigger the **Rain Event**.
+* **Alt + F4:** Close the game.
 
 ---
 

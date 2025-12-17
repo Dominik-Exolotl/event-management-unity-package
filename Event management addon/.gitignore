@@ -17,6 +17,7 @@
 /Builds/Performance build/*Crash*.exe
 /Builds/Demo build/*
 !/Builds/Demo build/*.exe
+!/Builds/Demo build/*.md
 /Builds/Demo build/*Crash*.exe
 
 # MemoryCaptures can get excessive in size.
